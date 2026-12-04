@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --primary-color: rgb(79, 70, 229);
-  --primary-hex: #4f46e5;
+  --primary-color: rgb(37, 99, 235);
+  --primary-hex: #2563eb;
   --heading-color: #0f172a;
   --body-color: #475569;
   --page-bg: #ffffff;
@@ -14,23 +14,23 @@
   --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-  --primary: 239 84% 59%;
+  --primary: 221 83% 53%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 220 25% 96%;
+  --secondary: 210 40% 97%;
   --secondary-foreground: 222 47% 11%;
-  --muted: 220 25% 97%;
+  --muted: 210 33% 98%;
   --muted-foreground: 215 16% 45%;
-  --accent: 226 100% 97%;
-  --accent-foreground: 239 84% 48%;
+  --accent: 214 100% 97%;
+  --accent-foreground: 221 83% 48%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 220 18% 90%;
-  --input: 220 18% 88%;
-  --ring: 239 84% 59%;
+  --border: 214 20% 91%;
+  --input: 214 20% 89%;
+  --ring: 221 83% 53%;
   --radius: 0.75rem;
-  --chart-1: 239 84% 59%;
+  --chart-1: 221 83% 53%;
   --chart-2: 160 84% 39%;
-  --chart-3: 262 83% 58%;
+  --chart-3: 215 25% 40%;
   --chart-4: 43 74% 66%;
   --chart-5: 199 89% 48%;
 }
@@ -112,11 +112,11 @@
   background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4f46e5;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4338ca;
+  background: #94a3b8;
 }
 
 /* World-Class Laser Stream & Pipeline Animations */
@@ -190,15 +190,8 @@
 }
 
 .electric-gradient-text {
-  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #2563eb 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: electric-shimmer 4s ease infinite;
+  color: #2563eb;
   display: inline-block;
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
 }
 
 /* Traveling Shimmer Sweep */

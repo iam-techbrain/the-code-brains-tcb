@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-primary text-primary-foreground shadow-2xs",
         subtle:
-          "border-brand-200/80 bg-brand-50 text-brand-700",
+          "border-slate-200 bg-slate-50 text-slate-700",
         secondary:
           "border-border bg-secondary text-secondary-foreground",
         outline:
