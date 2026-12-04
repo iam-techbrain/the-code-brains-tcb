@@ -3,12 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Menu,
-  X,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Menu, Sparkles } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { Button, Badge, Separator, Sheet } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 export default function EcosystemHeader() {
   const pathname = usePathname();
@@ -22,8 +20,6 @@ export default function EcosystemHeader() {
     { label: "Projects", href: "/projects", sectionId: "projects" },
     { label: "Automations", href: "/#automations", sectionId: "automations" },
     { label: "Services", href: "/#services", sectionId: "services" },
-    { label: "Case Studies", href: "/#case-studies", sectionId: "case-studies" },
-    { label: "Integrations", href: "/#integrations", sectionId: "integrations" },
     { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
     { label: "Blog", href: "/blog", sectionId: "blog" },
     { label: "FAQ", href: "/#faq", sectionId: "faq" },
@@ -32,14 +28,12 @@ export default function EcosystemHeader() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(globalThis.scrollY > 15);
+      setScrolled(globalThis.scrollY > 18);
 
       if (pathname === "/") {
         const sections = [
           "automations",
           "services",
-          "case-studies",
-          "integrations",
           "how-it-works",
           "faq",
           "contact",
@@ -71,12 +65,8 @@ export default function EcosystemHeader() {
   }, [pathname]);
 
   const isNavActive = (link: (typeof navLinks)[0]) => {
-    if (link.href === "/blog") {
-      return pathname.startsWith("/blog");
-    }
-    if (link.href === "/projects") {
-      return pathname.startsWith("/projects");
-    }
+    if (link.href === "/blog") return pathname.startsWith("/blog");
+    if (link.href === "/projects") return pathname.startsWith("/projects");
     if (link.sectionId === "contact") {
       if (pathname.startsWith("/contact")) return true;
       if (pathname === "/") return activeSection === "contact";
@@ -85,164 +75,158 @@ export default function EcosystemHeader() {
     if (link.href === "/") {
       return pathname === "/" && (!activeSection || activeSection === "home");
     }
-    if (pathname === "/") {
-      return activeSection === link.sectionId;
-    }
+    if (pathname === "/") return activeSection === link.sectionId;
     return pathname === link.href;
   };
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/90"
-          : "bg-white border-b border-slate-100"
-      }`}
+      className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        scrolled ? "py-2.5 px-3 sm:px-6" : "py-3 px-3 sm:px-6 bg-transparent"
+      )}
     >
-      {/* Top Thin Corporate Utility Bar */}
-      <div className="hidden border-b border-slate-100 bg-slate-50/80 px-4 py-1.5 text-[11px] font-medium text-slate-600 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-slate-700 font-semibold">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#305eff]" />
-              Enterprise AI Architecture &bull; Direct AWS Deployment &bull; 100% Client Code Ownership
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-slate-500">
-            <span className="hover:text-[#305eff] cursor-pointer">Global Deployment</span>
-            <span>&bull;</span>
-            <span className="hover:text-[#305eff] cursor-pointer">Security Center</span>
-            <span>&bull;</span>
-            <button
-              type="button"
-              onClick={() =>
-                openLeadModal({
-                  title: "Direct Client Support & Audit",
-                  source: "Top Bar Link",
-                })
-              }
-              className="text-[#305eff] font-semibold hover:underline cursor-pointer"
-            >
-              Contact Solutions Architect
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      {/* Cluely-Inspired Floating Frosted Glass Navbar */}
+      <div
+        className={cn(
+          "mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-4 sm:px-5 transition-all duration-300",
+          scrolled
+            ? "border-white/80 bg-white/85 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.16)] backdrop-blur-xl"
+            : "border-white/70 bg-white/70 shadow-[0_8px_28px_-12px_rgba(15,23,42,0.08)] backdrop-blur-lg"
+        )}
+      >
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="group flex items-center gap-2.5 shrink-0">
           <img
             src="/tcb-logo.png"
             alt="TCB Logo"
-            style={{ height: "32px", width: "auto" }}
-            className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            style={{ height: "28px", width: "auto" }}
+            className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
+          <span className="hidden font-display text-sm font-extrabold tracking-tight text-slate-950 sm:inline">
+            The Code Brains
+          </span>
         </Link>
 
-        {/* Center Desktop Navigation */}
-        <nav className="hidden items-center gap-0.5 xl:gap-1 lg:flex">
+        {/* Center Minimal Links */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-0.5 lg:flex"
+        >
           {navLinks.map((link) => {
             const active = isNavActive(link);
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`relative px-2 xl:px-3 py-2 text-[12.5px] xl:text-[13px] font-semibold transition-colors duration-150 ${
+                className={cn(
+                  "rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-all duration-150",
                   active
-                    ? "text-[#305eff]"
-                    : "text-slate-700 hover:text-[#305eff]"
-                }`}
+                    ? "bg-slate-950/6 text-slate-950 font-semibold"
+                    : "text-slate-600 hover:bg-slate-950/5 hover:text-slate-950"
+                )}
               >
                 {link.label}
-                {active && (
-                  <span className="absolute bottom-0 left-2 right-2 xl:left-3 xl:right-3 h-0.5 bg-[#305eff] rounded-full" />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right CTA Button - Reference Style Solid Blue Pill */}
-        <div className="hidden items-center gap-3 sm:flex">
-          <button
+        {/* Right Obsidian Pill CTA */}
+        <div className="hidden items-center gap-2 sm:flex shrink-0">
+          <Button
             type="button"
+            variant="default"
+            size="pill"
+            className="h-9 px-4 text-xs shadow-sm"
             onClick={() =>
               openLeadModal({
                 title: "Schedule Architecture Consultation",
                 source: "Header Primary Pill CTA",
-                defaultNote: "Requesting custom enterprise AI agent & workflow orchestration consultation.",
+                defaultNote:
+                  "Requesting custom enterprise AI agent & workflow orchestration consultation.",
               })
             }
-            className="rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
           >
-            Explore Solutions
-          </button>
+            <span>Start Building</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Actions */}
         <div className="flex items-center gap-2 lg:hidden">
-          <button
+          <Button
             type="button"
+            variant="default"
+            size="sm"
+            className="h-8 rounded-full px-3.5 text-[11px]"
             onClick={() =>
               openLeadModal({
                 title: "Schedule Architecture Consultation",
                 source: "Mobile Header Pill",
               })
             }
-            className="rounded-full bg-[#305eff] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs"
           >
             Consult
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+            variant="outline"
+            size="icon"
+            className="h-8 w-8 rounded-full border-slate-200 bg-white/80"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open menu"
           >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <Menu className="h-4 w-4" />
+          </Button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {isOpen && (
-        <div className="border-b border-slate-200 bg-white px-4 py-4 shadow-xl lg:hidden">
-          <div className="flex flex-col gap-1 mb-4">
-            {navLinks.map((link) => {
-              const active = isNavActive(link);
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-xs font-semibold ${
-                    active
-                      ? "bg-slate-100 text-[#305eff] font-bold"
-                      : "text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(false);
-              openLeadModal({
-                title: "Schedule Architecture Consultation",
-                source: "Mobile Drawer CTA",
-              });
-            }}
-            className="w-full rounded-full bg-[#305eff] py-2.5 text-xs font-bold text-white shadow-sm text-center"
-          >
-            Schedule Architecture Consultation
-          </button>
+      {/* shadcn Slide-Over Mobile Sheet */}
+      <Sheet open={isOpen} onOpenChange={setIsOpen} title="The Code Brains">
+        <div className="mb-3">
+          <Badge variant="subtle" className="w-full justify-center py-1.5 text-[11px]">
+            <Sparkles className="h-3.5 w-3.5" />
+            7+ Client Projects &bull; 11+ Automations
+          </Badge>
         </div>
-      )}
+        <nav className="flex flex-col gap-1">
+          {navLinks.map((link) => {
+            const active = isNavActive(link);
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-slate-950 text-white font-semibold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <Separator className="my-4" />
+        <Button
+          type="button"
+          variant="default"
+          className="w-full rounded-full"
+          onClick={() => {
+            setIsOpen(false);
+            openLeadModal({
+              title: "Schedule Architecture Consultation",
+              source: "Mobile Drawer CTA",
+            });
+          }}
+        >
+          <span>Schedule Consultation</span>
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </Sheet>
     </header>
   );
 }

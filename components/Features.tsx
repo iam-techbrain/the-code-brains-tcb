@@ -10,9 +10,11 @@ import {
   TrendingUp,
   FileText,
   ShieldCheck,
+  ArrowRight,
   type LucideIcon,
 } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { Card, CardContent, CardFooter, CardHeader, Badge, Button, Separator, Tabs, TabsList, TabsTrigger } from "@/components/ui";
 
 type AICapability = {
   icon: LucideIcon;
@@ -31,7 +33,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Growth",
     title: "AI-Powered Sales & Lead Generation",
     description:
-      "Scrapes high-intent B2B prospect lists, analyzes company pain points, and dispatches hyper-personalized outreach sequences to book qualified calendar meetings.",
+      "Finds high-intent B2B leads, personalizes outreach sequences, and books meetings straight to your calendar.",
     stat: "4.8x",
     statLabel: "Higher Meeting Booking Rate",
   },
@@ -41,7 +43,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Operations",
     title: "AI Document & Workflow Automation",
     description:
-      "Automates end-to-end data extraction from vendor PDFs, invoices, and contracts. Seamlessly commits records into HubSpot, Salesforce, and spreadsheets.",
+      "Extracts structured data from PDFs, invoices, and contracts and syncs records into HubSpot and Sheets.",
     stat: "100%",
     statLabel: "Error-Free OCR Precision",
   },
@@ -51,7 +53,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Support",
     title: "24/7 Intelligent Support Chatbots",
     description:
-      "Trained on your private company documentation, FAQs, and product knowledge to resolve customer inquiries immediately with zero hallucination.",
+      "Trained on your private docs and FAQs to resolve customer tickets 24/7 with verified citations.",
     stat: "75%+",
     statLabel: "Automated Ticket Resolution",
   },
@@ -61,7 +63,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Growth",
     title: "AI Content Pipelines & Repurposing",
     description:
-      "Transforms 1 long-form video or podcast episode into dozens of viral short clips, SEO blog articles, and scheduled social media threads automatically.",
+      "Turns one video or podcast into short clips, SEO articles, and scheduled social threads automatically.",
     stat: "10x",
     statLabel: "Marketing Output Multiplier",
   },
@@ -71,7 +73,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Voice",
     title: "Real-Time Voice AI Telephony Agents",
     description:
-      "Human-sounding conversational AI agents answering inbound calls, conducting outbound discovery, and scheduling appointments under 350ms latency.",
+      "Human-sounding AI voice agents handling inbound calls, lead discovery, and bookings under 350ms latency.",
     stat: "0.28s",
     statLabel: "Ultra-Low Speech Latency",
   },
@@ -81,7 +83,7 @@ const AI_CAPABILITIES: AICapability[] = [
     category: "Operations",
     title: "Dedicated Private Cloud Deployment",
     description:
-      "Deployed directly to your AWS or GCP VPC with 100% full Git source code handover, zero third-party data retention, and zero agency platform markups.",
+      "Deployed directly to your AWS or GCP VPC with 100% Git code handover and zero platform markups.",
     stat: "100%",
     statLabel: "Client IP & Code Ownership",
   },
@@ -96,102 +98,109 @@ export default function Features() {
   const filteredCapabilities =
     activeCategory === "All"
       ? AI_CAPABILITIES
-      : AI_CAPABILITIES.filter((c) => c.category.toLowerCase() === activeCategory.toLowerCase());
+      : AI_CAPABILITIES.filter(
+          (c) => c.category.toLowerCase() === activeCategory.toLowerCase()
+        );
 
   return (
-    <section id="features" className="relative overflow-hidden border-t border-slate-200/80 bg-white px-4 py-14 sm:px-6 sm:py-24 lg:px-8">
+    <section
+      id="features"
+      className="relative overflow-hidden border-t border-border bg-muted/40 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#305eff] shadow-xs">
-            <Cpu className="h-4 w-4 text-[#305eff]" />
-            ENTERPRISE AI CAPABILITIES
-          </div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Autonomous Automation Built for <span className="text-[#305eff]">Operational Scale</span>
+          <Badge variant="subtle" className="mb-4 px-3.5 py-1 uppercase tracking-wider text-[11px]">
+            <Cpu className="h-3.5 w-3.5 text-primary" />
+            <span>Enterprise AI Capabilities</span>
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.5rem]">
+            Autonomous Automation Built for{" "}
+            <span className="text-primary">
+              Scale
+            </span>
           </h2>
-          <p className="mt-3 sm:mt-4 text-sm leading-relaxed text-slate-600 sm:text-lg">
-            Every solution is custom-engineered, tested with production data, and deployed directly to your private infrastructure.
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Custom-engineered, production-tested, and deployed directly on your private infrastructure.
           </p>
         </div>
 
-        {/* Category Filters */}
-        <div className="mt-8 sm:mt-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 pt-1 px-1 sm:justify-center sm:flex-wrap">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-[#305eff] text-white shadow-md shadow-[#305eff]/25 scale-105"
-                  : "bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#305eff]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* shadcn Tabs Filter */}
+        <div className="mt-8 flex justify-center overflow-x-auto no-scrollbar py-1 sm:mt-10">
+          <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-auto">
+            <TabsList>
+              {categories.map((cat) => (
+                <TabsTrigger key={cat} value={cat}>
+                  {cat}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
 
-        {/* Capabilities Grid */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCapabilities.map((cap, idx) => {
             const Icon = cap.icon;
             return (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                key={cap.title}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: "easeOut" }}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs hover:border-[#305eff]/40 hover:shadow-xl transition-all"
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#305eff] border border-blue-100 group-hover:bg-[#305eff] group-hover:text-white transition-colors duration-200">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-0.5 text-[10px] font-bold text-slate-700 border border-slate-200">
-                      {cap.tag}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#305eff] transition-colors leading-snug">
-                    {cap.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600">
-                    {cap.description}
-                  </p>
-                </div>
-
-                <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <Card className="group flex h-full flex-col justify-between rounded-2xl border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift">
                   <div>
-                    <span className="text-2xl font-black text-slate-900 font-display block">
-                      {cap.stat}
-                    </span>
-                    <span className="text-[10px] text-slate-500 font-medium">
-                      {cap.statLabel}
-                    </span>
+                    <CardHeader className="p-6 pb-3">
+                      <div className="mb-4 flex items-center justify-between">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-200/80 bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <Badge variant="secondary" className="text-[10px]">
+                          {cap.tag}
+                        </Badge>
+                      </div>
+                      <h3 className="text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2 min-h-[3.25rem]">
+                        {cap.title}
+                      </h3>
+                    </CardHeader>
+                    <CardContent className="px-6 pb-5">
+                      <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm line-clamp-2 min-h-[2.75rem]">
+                        {cap.description}
+                      </p>
+                    </CardContent>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLeadModal({
-                        title: `Consultation: ${cap.title}`,
-                        source: `Features Grid - ${cap.title}`,
-                        planName: cap.title,
-                        defaultNote: `Inquiring about ${cap.title} implementation.`,
-                      })
-                    }
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#305eff] hover:text-[#1f47e0] cursor-pointer"
-                  >
-                    <span>Deploy</span>
-                    <span>→</span>
-                  </button>
-                </div>
+                  <div>
+                    <Separator />
+                    <CardFooter className="flex items-center justify-between px-6 py-4">
+                      <div>
+                        <span className="block font-display text-2xl font-black text-foreground">
+                          {cap.stat}
+                        </span>
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          {cap.statLabel}
+                        </span>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="text-primary hover:text-primary"
+                        onClick={() =>
+                          openLeadModal({
+                            title: `Consultation: ${cap.title}`,
+                            source: `Features Grid - ${cap.title}`,
+                            planName: cap.title,
+                            defaultNote: `Inquiring about ${cap.title} implementation.`,
+                          })
+                        }
+                      >
+                        <span>Deploy</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </CardFooter>
+                  </div>
+                </Card>
               </motion.div>
             );
           })}

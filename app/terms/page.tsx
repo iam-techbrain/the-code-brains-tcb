@@ -13,15 +13,15 @@ export const metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen bg-white text-slate-900 antialiased selection:bg-[#4f46e5] selection:text-white">
       <WorldwideClientsBanner />
       <EcosystemHeader />
 
       <section className="relative border-b border-slate-200/80 bg-gradient-to-b from-blue-50/50 via-white to-white py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff]">
-            <Scale className="h-3.5 w-3.5 text-[#305eff]" />
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#4f46e5]">
+            <Scale className="h-3.5 w-3.5 text-[#4f46e5]" />
             Enterprise Engagement Agreement
           </div>
 
@@ -56,7 +56,7 @@ export default function TermsOfServicePage() {
           {/* 2. Intellectual Property (IP) Ownership */}
           <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8">
             <h2 className="flex items-center gap-2.5 text-xl font-bold text-slate-900 sm:text-2xl">
-              <ShieldCheck className="h-5 w-5 text-[#305eff]" />
+              <ShieldCheck className="h-5 w-5 text-[#4f46e5]" />
               2. 100% Intellectual Property &amp; Code Ownership
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
@@ -105,7 +105,7 @@ export default function TermsOfServicePage() {
             <div className="mt-4 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#305eff] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1f47e0] transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#4f46e5] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#4338ca] transition-colors"
               >
                 <span>Request Enterprise NDA / MSA</span>
                 <ArrowRight className="h-4 w-4" />

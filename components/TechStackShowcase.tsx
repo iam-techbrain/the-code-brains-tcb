@@ -4,134 +4,59 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { ShieldCheck, ArrowRight, Zap } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { Badge, Button, Card } from "@/components/ui";
 
-// High-fidelity brand SVG icons for tools not provided in PNG
 function BrandLogo({ id, className = "h-5 w-5" }: { id: string; className?: string }) {
   switch (id) {
-    case "bedrock":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <rect width="24" height="24" rx="5" fill="#00a4a6" />
-          <path
-            d="M7 12h10M12 7v10M8.5 8.5l7 7M15.5 8.5l-7 7"
-            stroke="#ffffff"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    case "pytorch":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#ee4c2c">
-          <path d="M12.8 3.5a7 7 0 0 0-4.6 1.7l1.4 1.4a5 5 0 0 1 3.2-1.1c2.8 0 5 2.2 5 5 0 2.8-2.2 5-5 5a5 5 0 0 1-4.8-3.6H5.9a7 7 0 0 0 6.9 5.6c3.9 0 7-3.1 7-7s-3.1-7-7-7zm2.4 1.8a1 1 0 1 1-1-1 1 1 0 0 1 1 1z" />
-        </svg>
-      );
-    case "django":
-      return (
-        <div className="font-serif font-black text-sm text-[#092e20]">
-          django
-        </div>
-      );
     case "flask":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="#111827" strokeWidth="2">
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="#0f172a" strokeWidth="2">
           <path d="M9 3h6M10 3v5l-4 8a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-8V3" />
-        </svg>
-      );
-    case "react":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="#00d8ff" strokeWidth="1.75">
-          <ellipse cx="12" cy="12" rx="4" ry="10" />
-          <ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(120 12 12)" />
-          <circle cx="12" cy="12" r="1.5" fill="#00d8ff" />
         </svg>
       );
     case "n8n":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="#ea4b71">
-          <circle cx="6" cy="12" r="4" />
-          <circle cx="18" cy="7" r="3" />
-          <circle cx="18" cy="17" r="3" />
-          <path d="M10 12h5M10 12l5-4M10 12l5 4" stroke="#ea4b71" strokeWidth="2" />
+          <circle cx="6" cy="12" r="3.5" />
+          <circle cx="18" cy="7" r="2.75" />
+          <circle cx="18" cy="17" r="2.75" />
+          <path d="M9.5 12h4.5M9.5 12l5.5-4M9.5 12l5.5 4" stroke="#ea4b71" strokeWidth="2" />
         </svg>
       );
     case "make":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="#6d28d9">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8 8l8 8M16 8l-8 8" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-        </svg>
-      );
-    case "twilio":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#f22f46">
-          <circle cx="12" cy="12" r="10" />
-          <circle cx="9" cy="9" r="2" fill="#fff" />
-          <circle cx="15" cy="9" r="2" fill="#fff" />
-          <circle cx="9" cy="15" r="2" fill="#fff" />
-          <circle cx="15" cy="15" r="2" fill="#fff" />
-        </svg>
-      );
-    case "elevenlabs":
-      return (
-        <div className="flex items-center gap-0.5 bg-black text-white px-1.5 py-0.5 rounded text-[10px] font-mono font-bold">
-          <span>II</span>
-        </div>
-      );
-    case "deepgram":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#13ef93">
-          <path d="M4 4h8a8 8 0 0 1 8 8 8 8 0 0 1-8 8H4V4zm4 4v8h4a4 4 0 0 0 4-4 4 4 0 0 0-4-4H8z" />
-        </svg>
-      );
-    case "pinecone":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#000">
-          <path d="M12 2L4 9h16L12 2zm0 6l-6 5h12l-6-5zm0 6l-4 4h8l-4-4z" />
-        </svg>
-      );
-    case "hubspot":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#ff7a59">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="4" fill="#fff" />
-          <circle cx="19" cy="8" r="2" fill="#ff7a59" />
-        </svg>
-      );
-    case "salesforce":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#00a1e0">
-          <path d="M19.3 10.04a4.4 4.4 0 0 0-4.05-2.69 4.3 4.3 0 0 0-3.32 1.54 5.3 5.3 0 0 0-5.11 3.55A3.7 3.7 0 0 0 4 19.5h15a3.5 3.5 0 0 0 .3-7.46z" />
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
       );
     case "zapier":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="#ff4f00">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v12M6 12h12M7.76 7.76l8.48 8.48M7.76 16.24l8.48-8.48" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="9.5" />
+          <path
+            d="M12 6.5v11M6.5 12h11M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"
+            stroke="#ffffff"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
         </svg>
       );
     case "whatsapp":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="#25d366">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M8 11.5c.5 1.5 2 3 3.5 3.5l1.5-1.5c.3-.3.8-.4 1.2-.2 1.2.5 2.5.5 3.8.3.5-.1 1 .3 1 .8v2.5c0 .6-.5 1-1.1 1-6.5 0-11.8-5.3-11.8-11.8 0-.6.4-1.1 1-1.1h2.5c.5 0 .9.5.8 1-.2 1.3-.2 2.6.3 3.8.2.4.1.9-.2 1.2L8 11.5z" fill="#ffffff" />
+          <circle cx="12" cy="12" r="9.5" />
+          <path
+            d="M8.5 11.5c.45 1.35 1.8 2.7 3.15 3.15l1.35-1.35c.27-.27.72-.36 1.08-.18 1.08.45 2.25.45 3.42.27.45-.09.9.27.9.72v2.25c0 .54-.45.9-.99.9-5.85 0-10.62-4.77-10.62-10.62 0-.54.36-.99.9-.99h2.25c.45 0 .81.45.72.9-.18 1.17-.18 2.34.27 3.42.18.36.09.81-.18 1.08L8.5 11.5z"
+            fill="#ffffff"
+          />
         </svg>
       );
     case "sheets":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="#0f9d58">
-          <rect x="4" y="3" width="16" height="18" rx="2" fill="#0f9d58" />
-          <path d="M8 8h8M8 12h8M8 16h8" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-          <path d="M12 8v8" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case "aws":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="#ff9900">
-          <path d="M18.8 14.5c-2.4 1.8-5.9 2.8-8.9 2.8-4.2 0-8-1.5-10.9-4-.2-.2 0-.5.2-.3 3.1 2.2 7 3.5 11.1 3.5 2.7 0 5.8-.8 8.3-2.3.4-.2.6.2.2.3z" />
-          <path d="M19.6 13.5c-.3-.4-1.9-.2-2.7 0-.2 0-.3-.2-.1-.3 1.1-.9 2.9-.6 3.2-.2.3.4-.1 2.2-1.2 3.1-.2.1-.3 0-.3-.1.3-.8 1.4-2.1 1.1-2.5z" />
+          <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0f9d58" />
+          <path d="M8 8.5h8M8 12h8M8 15.5h8M12 8.5v7" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
     default:
@@ -140,115 +65,73 @@ function BrandLogo({ id, className = "h-5 w-5" }: { id: string; className?: stri
 }
 
 type TechItem =
-  | {
-      type: "image";
-      name: string;
-      imageSrc: string;
-      width: number;
-      height: number;
-    }
-  | {
-      type: "vector";
-      name: string;
-      logoId: string;
-      colorClass: string;
-    };
+  | { type: "image"; name: string; imageSrc: string }
+  | { type: "vector"; name: string; logoId: string };
 
 type TechRow = {
   category: string;
   items: TechItem[];
 };
 
-// Directly incorporates the uploaded images & exact layout from the user's reference
-const TECH_STACK_TABLE_ROWS: TechRow[] = [
+const TECH_STACK_ROWS: TechRow[] = [
   {
-    category: "Integration Provider",
+    category: "LLM & Model Providers",
     items: [
-      { type: "image", name: "Gemini", imageSrc: "/logos/gemini.png", width: 110, height: 32 },
-      { type: "image", name: "Open AI", imageSrc: "/logos/openai.png", width: 115, height: 32 },
-      { type: "image", name: "ChatGPT", imageSrc: "/logos/chatgpt.png", width: 120, height: 32 },
-      { type: "image", name: "Amazon Bedrock", imageSrc: "/logos/bedrock.png", width: 130, height: 32 },
-      { type: "image", name: "Perplexity", imageSrc: "/logos/perplexity.png", width: 125, height: 32 },
+      { type: "image", name: "Gemini", imageSrc: "/logos/gemini.png" },
+      { type: "image", name: "OpenAI", imageSrc: "/logos/openai.png" },
+      { type: "image", name: "ChatGPT", imageSrc: "/logos/chatgpt.png" },
+      { type: "image", name: "Amazon Bedrock", imageSrc: "/logos/bedrock.png" },
+      { type: "image", name: "Perplexity", imageSrc: "/logos/perplexity.png" },
     ],
   },
   {
-    category: "Programming Languages & Frameworks",
+    category: "Languages & Frameworks",
     items: [
-      { type: "image", name: "Python", imageSrc: "/logos/python.png", width: 105, height: 32 },
-      { type: "image", name: "Pytorch", imageSrc: "/logos/pytorch.png", width: 105, height: 32 },
-      { type: "image", name: "django", imageSrc: "/logos/django.png", width: 100, height: 32 },
-      {
-        type: "vector",
-        name: "Flask",
-        logoId: "flask",
-        colorClass: "text-slate-900",
-      },
-      { type: "image", name: "React", imageSrc: "/logos/react.png", width: 95, height: 32 },
+      { type: "image", name: "Python", imageSrc: "/logos/python.png" },
+      { type: "image", name: "PyTorch", imageSrc: "/logos/pytorch.png" },
+      { type: "image", name: "Django", imageSrc: "/logos/django.png" },
+      { type: "vector", name: "Flask", logoId: "flask" },
+      { type: "image", name: "React", imageSrc: "/logos/react.png" },
     ],
   },
   {
     category: "AI & RAG Frameworks",
     items: [
-      { type: "image", name: "Langchain", imageSrc: "/logos/langchain.png", width: 115, height: 32 },
-      { type: "image", name: "LlamaIndex", imageSrc: "/logos/llamaindex.png", width: 120, height: 32 },
-      { type: "image", name: "Haystack", imageSrc: "/logos/haystack.png", width: 115, height: 32 },
-      { type: "image", name: "Embedchain", imageSrc: "/logos/embedchain.png", width: 130, height: 32 },
-      { type: "image", name: "Unstructured", imageSrc: "/logos/unstructured.png", width: 130, height: 32 },
+      { type: "image", name: "LangChain", imageSrc: "/logos/langchain.png" },
+      { type: "image", name: "LlamaIndex", imageSrc: "/logos/llamaindex.png" },
+      { type: "image", name: "Haystack", imageSrc: "/logos/haystack.png" },
+      { type: "image", name: "Embedchain", imageSrc: "/logos/embedchain.png" },
+      { type: "image", name: "Unstructured", imageSrc: "/logos/unstructured.png" },
     ],
   },
   {
-    category: "Vector Databases & Storage",
+    category: "Vector Databases",
     items: [
-      { type: "image", name: "Pinecone", imageSrc: "/logos/pinecone.png", width: 115, height: 32 },
-      { type: "image", name: "Qdrant", imageSrc: "/logos/qdrant.png", width: 105, height: 32 },
-      { type: "image", name: "Chroma", imageSrc: "/logos/chroma.png", width: 105, height: 32 },
-      { type: "image", name: "Weaviate", imageSrc: "/logos/weaviate.png", width: 115, height: 32 },
-      { type: "image", name: "MongoDB", imageSrc: "/logos/mongodb.png", width: 115, height: 32 },
+      { type: "image", name: "Pinecone", imageSrc: "/logos/pinecone.png" },
+      { type: "image", name: "Qdrant", imageSrc: "/logos/qdrant.png" },
+      { type: "image", name: "Chroma", imageSrc: "/logos/chroma.png" },
+      { type: "image", name: "Weaviate", imageSrc: "/logos/weaviate.png" },
+      { type: "image", name: "MongoDB", imageSrc: "/logos/mongodb.png" },
     ],
   },
   {
-    category: "Workflow Automation & Multi-App Engines",
+    category: "Workflow Automation",
     items: [
-      {
-        type: "vector",
-        name: "Make (Integromat)",
-        logoId: "make",
-        colorClass: "text-[#6d28d9]",
-      },
-      {
-        type: "vector",
-        name: "Zapier",
-        logoId: "zapier",
-        colorClass: "text-[#ff4f00]",
-      },
-      {
-        type: "vector",
-        name: "n8n Workflows",
-        logoId: "n8n",
-        colorClass: "text-[#ea4b71]",
-      },
-      {
-        type: "vector",
-        name: "WhatsApp Cloud API",
-        logoId: "whatsapp",
-        colorClass: "text-[#25d366]",
-      },
-      {
-        type: "vector",
-        name: "Google Sheets API",
-        logoId: "sheets",
-        colorClass: "text-[#0f9d58]",
-      },
+      { type: "vector", name: "Make", logoId: "make" },
+      { type: "vector", name: "Zapier", logoId: "zapier" },
+      { type: "vector", name: "n8n", logoId: "n8n" },
+      { type: "vector", name: "WhatsApp API", logoId: "whatsapp" },
+      { type: "vector", name: "Google Sheets", logoId: "sheets" },
     ],
   },
   {
-    category: "Cloud & DevOps Infrastructure",
+    category: "Cloud & Infrastructure",
     items: [
-      { type: "image", name: "AWS", imageSrc: "/logos/aws.png", width: 85, height: 32 },
-      { type: "image", name: "Docker", imageSrc: "/logos/docker.png", width: 105, height: 32 },
-      { type: "image", name: "Google Cloud", imageSrc: "/logos/gcp.png", width: 120, height: 32 },
-      { type: "image", name: "Azure", imageSrc: "/logos/azure.png", width: 95, height: 32 },
-      { type: "image", name: "Kubernetes", imageSrc: "/logos/kubernetes.png", width: 125, height: 32 },
+      { type: "image", name: "AWS", imageSrc: "/logos/aws.png" },
+      { type: "image", name: "Docker", imageSrc: "/logos/docker.png" },
+      { type: "image", name: "Google Cloud", imageSrc: "/logos/gcp.png" },
+      { type: "image", name: "Azure", imageSrc: "/logos/azure.png" },
+      { type: "image", name: "Kubernetes", imageSrc: "/logos/kubernetes.png" },
     ],
   },
 ];
@@ -259,132 +142,122 @@ export default function TechStackShowcase() {
   return (
     <section
       id="integrations"
-      className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/80"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       <div id="tech-stack" className="absolute -top-24" />
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading & Subheading Matching the Uploaded Screenshot */}
-        <div className="max-w-4xl mb-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff]">
-            <Zap className="h-3.5 w-3.5 text-[#305eff]" />
-            <span>ENTERPRISE INTEGRATIONS & TECH STACK</span>
-          </div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.65rem] font-display"
-          >
-            Integrations & Tech-Stack Used by Our AI Automation Agency
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-3 text-base sm:text-lg text-slate-600 font-normal leading-relaxed"
-          >
-            We are equipped with a powerful and advanced stack of AI/ML frameworks, tools and technologies, including:
-          </motion.p>
+        {/* Section Header: Strict h2 + muted p */}
+        <div className="mb-12 max-w-3xl">
+          <Badge variant="subtle" className="mb-3 uppercase tracking-wider text-[11px]">
+            <Zap className="h-3.5 w-3.5 text-primary" />
+            <span>Integrations &amp; Tech Stack</span>
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.5rem]">
+            Production AI &amp;{" "}
+            <span className="text-primary">
+              Integration Stack
+            </span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Every automation is engineered on proven models, vector databases, and cloud tools running inside your own accounts.
+          </p>
         </div>
 
-        {/* Tabular Matrix Card Layout Matching Reference Screenshot */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/5"
-        >
-          <div className="divide-y divide-slate-100">
-            {TECH_STACK_TABLE_ROWS.map((row, rIdx) => (
-              <div
-                key={rIdx}
-                className="flex flex-col md:flex-row items-stretch transition-colors hover:bg-slate-50/40"
+        {/* Uniform Animated 5-Column Matrix Card */}
+        <Card className="overflow-hidden rounded-3xl border-border bg-card shadow-card">
+          <div className="divide-y divide-border">
+            {TECH_STACK_ROWS.map((row, rIdx) => (
+              <motion.div
+                key={row.category}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.4, delay: rIdx * 0.05, ease: "easeOut" }}
+                className="flex flex-col items-stretch lg:flex-row"
               >
-                {/* Left Column: Subtle Light Cell */}
-                <div className="w-full md:w-80 shrink-0 bg-slate-50/80 p-5 sm:p-6 flex items-center border-b md:border-b-0 md:border-r border-slate-100">
-                  <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                {/* Left Category Cell (Uniform Width & h3 Heading) */}
+                <div className="flex w-full shrink-0 items-center border-b border-border bg-muted/50 px-6 py-4 lg:w-64 lg:border-b-0 lg:border-r">
+                  <h3 className="text-sm font-bold tracking-tight text-foreground">
                     {row.category}
-                  </span>
+                  </h3>
                 </div>
 
-                {/* Right Column: Horizontal Logo Strip with Direct Uploaded PNGs and Vector Badges */}
-                <div className="flex-1 p-5 sm:p-6 flex flex-wrap items-center gap-6 sm:gap-8 lg:gap-10 bg-white">
-                  {row.items.map((item, tIdx) => {
-                    if (item.type === "image") {
-                      return (
-                        <div
-                          key={tIdx}
-                          className="group flex items-center transition-transform hover:scale-105 cursor-default"
-                          title={item.name}
-                        >
+                {/* Right Uniform 5-Column Logo Tile Grid */}
+                <div className="grid flex-1 grid-cols-2 gap-3 bg-card p-4 sm:grid-cols-3 md:grid-cols-5 sm:p-5">
+                  {row.items.map((item, tIdx) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.3,
+                        delay: rIdx * 0.04 + tIdx * 0.04,
+                        ease: "easeOut",
+                      }}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      title={item.name}
+                      className="group relative flex h-14 items-center justify-center rounded-xl border border-border/80 bg-muted/25 px-3 transition-all duration-200 hover:border-brand-300 hover:bg-background hover:shadow-md"
+                    >
+                      {item.type === "image" ? (
+                        <div className="relative flex h-7 w-28 items-center justify-center">
                           <Image
                             src={item.imageSrc}
                             alt={item.name}
-                            width={item.width}
-                            height={item.height}
-                            className="h-7 sm:h-8 w-auto object-contain filter drop-shadow-xs"
+                            width={112}
+                            height={28}
+                            className="max-h-6 w-auto max-w-[104px] object-contain opacity-90 transition-all duration-200 group-hover:opacity-100 group-hover:scale-105"
                           />
                         </div>
-                      );
-                    }
-
-                    return (
-                      <div
-                        key={tIdx}
-                        className="group flex items-center gap-2.5 transition-transform hover:scale-105 cursor-default"
-                      >
-                        <div className="flex h-7 w-7 items-center justify-center shrink-0">
-                          <BrandLogo id={item.logoId} className="h-5 w-5 object-contain" />
+                      ) : (
+                        <div className="flex items-center justify-center gap-2">
+                          <BrandLogo id={item.logoId} className="h-5 w-5 shrink-0" />
+                          <span className="truncate text-xs font-semibold text-foreground">
+                            {item.name}
+                          </span>
                         </div>
-                        <span
-                          className={`text-sm sm:text-base font-bold ${item.colorClass} group-hover:opacity-90`}
-                        >
-                          {item.name}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      )}
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </motion.div>
+        </Card>
 
-        {/* Architecture Guarantee Strip */}
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#305eff] text-white shrink-0">
+        {/* Bottom Guarantee Callout: Strict h3 + p */}
+        <Card className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border-border bg-muted/40 p-6 sm:flex-row">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-primary">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-slate-900">
-                100% Client-Owned Direct API Accounts &amp; Private Cloud
-              </h4>
-              <p className="text-xs text-slate-500 mt-0.5">
-                We never resell generic wrappers. Your OpenAI, AWS, Twilio, and n8n instances run inside your own corporate cloud.
+              <h3 className="text-sm font-bold text-foreground sm:text-base">
+                100% Client-Owned API Accounts &amp; Private Cloud
+              </h3>
+              <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+                Your OpenAI, AWS, Twilio, and n8n instances run directly inside your own infrastructure.
               </p>
             </div>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="default"
+            size="pill"
+            className="shrink-0"
             onClick={() =>
               openLeadModal({
                 title: "Custom Tech Stack Architecture Review",
                 source: "Tech Stack Table Banner",
-                defaultNote: "Inquiring about tech stack integrations with our existing business systems.",
+                defaultNote: "Inquiring about tech stack integrations with our existing systems.",
               })
             }
-            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer"
           >
             <span>Discuss Architecture</span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+          </Button>
+        </Card>
       </div>
     </section>
   );

@@ -27,14 +27,14 @@ import JsonLd from "@/components/JsonLd";
 import { getContactPageJsonLd } from "@/lib/jsonLd";
 
 const SERVICES_OPTIONS = [
-  "WhatsApp Business & CRM Automation",
-  "Real-Time Voice AI Calling & Reception Bots",
-  "Custom Autonomous AI Agents & Lead Gen",
-  "Enterprise RAG Knowledge Vaults",
-  "Complex Zapier & Make (n8n) Workflows",
-  "Platform & Google Sheets Sync with Alerts",
-  "AI Document & Invoice OCR Extraction",
-  "Direct AWS Cloud Private Deployment",
+  "WhatsApp & CRM",
+  "Voice AI Reception",
+  "Custom AI Agents",
+  "Private RAG Vaults",
+  "Zapier & Make Flows",
+  "Google Sheets Sync",
+  "Invoice & PDF OCR",
+  "Private AWS Deploy",
 ];
 
 export default function ContactPage() {
@@ -49,7 +49,7 @@ export default function ContactPage() {
   });
 
   const [selectedServices, setSelectedServices] = useState<string[]>([
-    "WhatsApp Business & CRM Automation",
+    "WhatsApp & CRM",
   ]);
 
   const [loading, setLoading] = useState(false);
@@ -147,7 +147,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#4f46e5] selection:text-white">
       <JsonLd data={getContactPageJsonLd()} />
       {/* 0. Top Worldwide Ticker & Header */}
       <WorldwideClientsBanner />
@@ -158,7 +158,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl">
           {/* Breadcrumbs - Kept Left Aligned */}
           <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-8">
-            <Link href="/" className="hover:text-[#305eff] transition-colors">
+            <Link href="/" className="hover:text-[#4f46e5] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
@@ -167,11 +167,14 @@ export default function ContactPage() {
 
           {/* Hero Content - Centered */}
           <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl font-display leading-[1.12] max-w-3xl mx-auto">
-              Let&apos;s build AI agents that <span className="electric-gradient-text">run your business</span>
+            <h1 className="mx-auto max-w-3xl font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.01em] text-slate-950 sm:text-5xl lg:text-6xl">
+              Let&apos;s build AI agents that{" "}
+              <span className="text-primary">
+                run your business
+              </span>
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Share your current workflow, tech stack, and automation goals. We scope custom agents, n8n pipelines, and voice telephony — with guaranteed response within 24 hours.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              Share your workflow and goals — we reply within 24 hours with a scoped architecture plan.
             </p>
           </div>
         </div>
@@ -203,7 +206,7 @@ export default function ContactPage() {
                   </p>
 
                   <div className="mt-8 p-4 rounded-2xl bg-blue-50/80 border border-blue-200 text-left max-w-md mx-auto text-xs text-slate-700 space-y-2">
-                    <div className="font-bold text-[#305eff] flex items-center gap-1.5 text-sm">
+                    <div className="font-bold text-[#4f46e5] flex items-center gap-1.5 text-sm">
                       <Clock className="h-4 w-4" /> Next Steps:
                     </div>
                     <p>• 30-minute discovery call to map exact APIs and credentials.</p>
@@ -214,7 +217,7 @@ export default function ContactPage() {
                   <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <Link
                       href="/"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-6 py-3 text-xs font-bold text-white shadow-md transition-all"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-6 py-3 text-xs font-bold text-white shadow-md transition-all"
                     >
                       <span>Return to Home</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -225,7 +228,7 @@ export default function ContactPage() {
                         setSubmitted(false);
                         setFormData({ name: "", email: "", phone: "", company: "", message: "" });
                       }}
-                      className="text-xs font-semibold text-slate-600 hover:text-[#305eff] underline cursor-pointer"
+                      className="text-xs font-semibold text-slate-600 hover:text-[#4f46e5] underline cursor-pointer"
                     >
                       Submit another inquiry
                     </button>
@@ -257,8 +260,8 @@ export default function ContactPage() {
                             onClick={() => toggleService(svc)}
                             className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer border ${
                               isSelected
-                                ? "bg-[#305eff] text-white border-[#305eff] shadow-xs"
-                                : "bg-white text-slate-700 border-slate-200 hover:border-[#305eff]/40 hover:bg-blue-50/50"
+                                ? "bg-[#4f46e5] text-white border-[#4f46e5] shadow-xs"
+                                : "bg-white text-slate-700 border-slate-200 hover:border-[#4f46e5]/40 hover:bg-blue-50/50"
                             }`}
                           >
                             {svc}
@@ -282,7 +285,7 @@ export default function ContactPage() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="Enter your name"
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all"
                         />
                       </div>
                     </div>
@@ -300,7 +303,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="Enter your email address"
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all"
                         />
                       </div>
                     </div>
@@ -319,7 +322,7 @@ export default function ContactPage() {
                             const found = GLOBAL_COUNTRIES.find((c) => c.code === e.target.value);
                             if (found) setSelectedCountry(found);
                           }}
-                          className="w-28 rounded-xl border border-slate-200 bg-slate-50/60 px-2.5 py-2.5 text-xs font-bold text-slate-800 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all shrink-0 cursor-pointer"
+                          className="w-28 rounded-xl border border-slate-200 bg-slate-50/60 px-2.5 py-2.5 text-xs font-bold text-slate-800 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all shrink-0 cursor-pointer"
                         >
                           {GLOBAL_COUNTRIES.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -335,7 +338,7 @@ export default function ContactPage() {
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             placeholder={selectedCountry.samplePhone || "Enter phone number"}
-                            className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all"
                           />
                         </div>
                       </div>
@@ -353,7 +356,7 @@ export default function ContactPage() {
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                           placeholder="Enter your company name"
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all"
                         />
                       </div>
                     </div>
@@ -371,7 +374,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="What manual processes would you like to automate? Any specific apps like HubSpot, Salesforce, WhatsApp, or AWS?"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#305eff] focus:outline-hidden transition-all"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#4f46e5] focus:outline-hidden transition-all"
                       />
                     </div>
                   </div>
@@ -380,7 +383,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#305eff] hover:bg-[#1f47e0] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#305eff]/20 transition-all active:scale-[0.99] disabled:opacity-70 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#4f46e5]/20 transition-all active:scale-[0.99] disabled:opacity-70 cursor-pointer"
                   >
                     {loading ? (
                       <>
@@ -397,17 +400,17 @@ export default function ContactPage() {
 
                   <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 pt-1">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#305eff]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#4f46e5]" />
                       NDA Protected
                     </span>
                     <span>&bull;</span>
                     <span className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-[#305eff]" />
+                      <Clock className="h-3.5 w-3.5 text-[#4f46e5]" />
                       24-Hour Reply
                     </span>
                     <span>&bull;</span>
                     <span className="flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#305eff]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#4f46e5]" />
                       No Sales Pressure
                     </span>
                   </div>
@@ -420,10 +423,10 @@ export default function ContactPage() {
               {/* Direct Contact Card */}
               <div className="rounded-3xl bg-white p-6 sm:p-8 border border-slate-200/90 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#305eff] border border-blue-200">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#4f46e5] border border-blue-200">
                     <Mail className="h-5 w-5" />
                   </span>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#305eff] border border-blue-200">
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#4f46e5] border border-blue-200">
                     Direct Email
                   </span>
                 </div>
@@ -441,7 +444,7 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="flex items-center gap-1 text-xs font-bold text-[#305eff] hover:underline cursor-pointer"
+                    className="flex items-center gap-1 text-xs font-bold text-[#4f46e5] hover:underline cursor-pointer"
                   >
                     {copiedEmail ? (
                       <>
@@ -461,7 +464,7 @@ export default function ContactPage() {
               {/* Worldwide Delivery Hubs */}
               <div className="rounded-3xl bg-white p-6 sm:p-8 border border-slate-200/90 shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
-                  <Globe2 className="h-5 w-5 text-[#305eff]" />
+                  <Globe2 className="h-5 w-5 text-[#4f46e5]" />
                   <h3 className="text-base font-bold text-slate-900 font-display">
                     Worldwide Delivery &amp; Presence
                   </h3>
@@ -505,19 +508,19 @@ export default function ContactPage() {
                 </h3>
                 <div className="space-y-3 text-xs text-slate-700">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#305eff] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#4f46e5] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-slate-900">100% Client Git Ownership:</strong> You own all source code, models, prompts, and workflows. Zero vendor lock-in.
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#305eff] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#4f46e5] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-slate-900">Direct AWS Cloud VPS Deployment:</strong> Installed in your private cloud environment. Data never leaks to third-party shared SaaS.
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#305eff] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#4f46e5] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-slate-900">Zero Agency Retainer Markups:</strong> Production-ready architecture delivered transparently with full documentation.
                     </div>
@@ -543,7 +546,7 @@ export default function ContactPage() {
 
           <div className="grid gap-6 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] font-bold text-sm mb-4 border border-blue-200">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] font-bold text-sm mb-4 border border-blue-200">
                 01
               </div>
               <h3 className="text-base font-bold text-slate-900">Architecture Discovery</h3>
@@ -553,7 +556,7 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] font-bold text-sm mb-4 border border-blue-200">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] font-bold text-sm mb-4 border border-blue-200">
                 02
               </div>
               <h3 className="text-base font-bold text-slate-900">Blueprint &amp; Fixed Scope</h3>
@@ -563,7 +566,7 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] font-bold text-sm mb-4 border border-blue-200">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] font-bold text-sm mb-4 border border-blue-200">
                 03
               </div>
               <h3 className="text-base font-bold text-slate-900">Production Deployment</h3>

@@ -62,7 +62,7 @@ export default function BlogHubPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#4f46e5] selection:text-white">
       <JsonLd data={getBlogPageJsonLd()} />
       {/* 0. Top Worldwide Ticker & Header */}
       <WorldwideClientsBanner />
@@ -84,33 +84,35 @@ export default function BlogHubPage() {
             transition={{ duration: 0.4 }}
             className="mb-8 flex items-center gap-2 text-xs font-semibold text-slate-500"
           >
-            <Link href="/" className="hover:text-[#305eff] transition-colors">
+            <Link href="/" className="hover:text-[#4f46e5] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            <span className="text-[#305eff] font-bold">Blog &amp; Architecture Intelligence</span>
+            <span className="text-[#4f46e5] font-bold">Blog &amp; Architecture Intelligence</span>
           </motion.div>
 
           {/* Centered Hero Content */}
           <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
             {/* Main Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15] font-display max-w-3xl mx-auto text-center"
+              transition={{ duration: 0.45 }}
+              className="mx-auto max-w-3xl text-center font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.01em] text-slate-950 sm:text-5xl lg:text-[3.4rem]"
             >
-              Architectural blueprints &amp; production telemetry for{" "}
-              <span className="electric-gradient-text inline-block">Enterprise AI</span>
+              Blueprints &amp; telemetry for{" "}
+              <span className="text-primary">
+                Enterprise AI
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg mx-auto text-center"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-slate-600 sm:text-base"
             >
-              Real-world benchmarks, multi-agent state machines, low-latency telephony runtimes, and private VPC automation pipelines from our solutions engineering team.
+              Production benchmarks, voice AI runtimes, and private VPC automation guides from our engineering team.
             </motion.p>
 
             {/* Search & Category Filter Controls */}
@@ -128,7 +130,7 @@ export default function BlogHubPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by topic, keyword, tech stack, or architect..."
-                  className="w-full rounded-2xl border border-slate-200/90 bg-white/95 py-3.5 pl-12 pr-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-[#305eff] focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                  className="w-full rounded-2xl border border-slate-200/90 bg-white/95 py-3.5 pl-12 pr-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -156,7 +158,7 @@ export default function BlogHubPage() {
                       onClick={() => setSelectedCategory(cat)}
                       className={`rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-[#305eff] text-white shadow-md shadow-[#305eff]/25 border border-[#305eff]"
+                          ? "bg-[#4f46e5] text-white shadow-md shadow-[#4f46e5]/25 border border-[#4f46e5]"
                           : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/90"
                       }`}
                     >
@@ -175,7 +177,7 @@ export default function BlogHubPage() {
         <section className="bg-slate-50/50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 border-b border-slate-200/80">
           <div className="mx-auto max-w-7xl">
             <div className="mb-6 flex items-center justify-between">
-              <span className="text-xs font-mono font-extrabold uppercase tracking-widest text-[#305eff] flex items-center gap-2">
+              <span className="text-xs font-mono font-extrabold uppercase tracking-widest text-[#4f46e5] flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
                 FLAGSHIP ARCHITECTURAL BLUEPRINT
               </span>
@@ -187,12 +189,12 @@ export default function BlogHubPage() {
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xl hover:border-[#305eff]/50 hover:shadow-2xl transition-all"
+              className="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xl hover:border-[#4f46e5]/50 hover:shadow-2xl transition-all"
             >
               <div className="grid lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                    <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#305eff]">
+                    <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#4f46e5]">
                       {featuredPost.category}
                     </span>
                     <span className="text-slate-300">•</span>
@@ -208,7 +210,7 @@ export default function BlogHubPage() {
                   </div>
 
                   <Link href={`/blog/${featuredPost.slug}`} className="block group">
-                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl group-hover:text-[#305eff] transition-colors leading-tight font-display">
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl group-hover:text-[#4f46e5] transition-colors leading-tight font-display">
                       {featuredPost.title}
                     </h2>
                   </Link>
@@ -220,7 +222,7 @@ export default function BlogHubPage() {
                   {/* Key Takeaways Preview */}
                   <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
-                      <Zap className="h-3.5 w-3.5 text-[#305eff]" />
+                      <Zap className="h-3.5 w-3.5 text-[#4f46e5]" />
                       Key Architectural Highlights
                     </div>
                     <div className="space-y-1.5">
@@ -253,7 +255,7 @@ export default function BlogHubPage() {
 
                     <Link
                       href={`/blog/${featuredPost.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-[#305eff]/20 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-[#4f46e5]/20 transition-all cursor-pointer"
                     >
                       <span>Read Full Deep-Dive</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -264,7 +266,7 @@ export default function BlogHubPage() {
                 {/* Right Visual / Metric Blueprint Container */}
                 <div className="lg:col-span-5">
                   <div className="relative rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-900 to-slate-950 p-6 text-white shadow-lg overflow-hidden">
-                    <div className="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-[#305eff]/20 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-[#4f46e5]/20 blur-2xl" />
                     
                     <div className="flex items-center justify-between pb-4 border-b border-white/10 text-xs font-mono">
                       <span className="text-cyan-400 font-bold">RUNTIME TELEMETRY</span>
@@ -333,7 +335,7 @@ export default function BlogHubPage() {
                   setSelectedCategory("All");
                   setSearchQuery("");
                 }}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#305eff] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1f47e0] transition-colors cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#4f46e5] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#4338ca] transition-colors cursor-pointer"
               >
                 Reset Search &amp; Filters
               </button>
@@ -348,12 +350,12 @@ export default function BlogHubPage() {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                   whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:border-[#305eff]/50 hover:shadow-xl transition-all"
+                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xs hover:border-[#4f46e5]/50 hover:shadow-xl transition-all"
                 >
                   <div>
                     {/* Top Meta Bar */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="rounded-full bg-blue-50 border border-blue-200/90 px-3 py-0.5 text-[11px] font-bold text-[#305eff]">
+                      <span className="rounded-full bg-blue-50 border border-blue-200/90 px-3 py-0.5 text-[11px] font-bold text-[#4f46e5]">
                         {post.category}
                       </span>
                       <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
@@ -364,7 +366,7 @@ export default function BlogHubPage() {
 
                     {/* Title */}
                     <Link href={`/blog/${post.slug}`} className="block">
-                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 group-hover:text-[#305eff] transition-colors leading-snug font-display">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 group-hover:text-[#4f46e5] transition-colors leading-snug font-display">
                         {post.title}
                       </h3>
                     </Link>
@@ -407,7 +409,7 @@ export default function BlogHubPage() {
 
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#305eff] hover:translate-x-1 transition-transform group-hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#4f46e5] hover:translate-x-1 transition-transform group-hover:underline cursor-pointer"
                     >
                       <span>Read</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -424,8 +426,8 @@ export default function BlogHubPage() {
       <section className="bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 border-y border-slate-200/80">
         <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff] mb-4">
-              <Send className="h-3.5 w-3.5 text-[#305eff]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#4f46e5] mb-4">
+              <Send className="h-3.5 w-3.5 text-[#4f46e5]" />
               <span>THE ARCHITECTURE DISPATCH</span>
             </div>
 
@@ -443,12 +445,12 @@ export default function BlogHubPage() {
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter your corporate email..."
-                className="flex-1 rounded-full border border-slate-200 bg-slate-50/80 px-5 py-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                className="flex-1 rounded-full border border-slate-200 bg-slate-50/80 px-5 py-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
               />
               <button
                 type="submit"
                 disabled={newsletterSubscribed}
-                className="inline-flex items-center justify-center rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-6 py-3 text-xs font-bold text-white shadow-md shadow-[#305eff]/20 transition-all active:scale-95 cursor-pointer disabled:bg-emerald-600"
+                className="inline-flex items-center justify-center rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-6 py-3 text-xs font-bold text-white shadow-md shadow-[#4f46e5]/20 transition-all active:scale-95 cursor-pointer disabled:bg-emerald-600"
               >
                 {newsletterSubscribed ? (
                   <span className="flex items-center gap-1.5">
@@ -476,7 +478,7 @@ export default function BlogHubPage() {
       <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl border border-blue-200/80 bg-blue-50/50 p-8 sm:p-10 shadow-sm">
           <div>
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#305eff]">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#4f46e5]">
               Custom Engineering Partnership
             </span>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 mt-1 font-display">
@@ -496,7 +498,7 @@ export default function BlogHubPage() {
                 defaultNote: "Inquiring about custom AI agent architecture deployment.",
               })
             }
-            className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-[#305eff]/20 transition-all active:scale-95 cursor-pointer"
+            className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-[#4f46e5]/20 transition-all active:scale-95 cursor-pointer"
           >
             <span>Book Architecture Review</span>
             <ArrowRight className="ml-2 h-4 w-4" />

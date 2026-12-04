@@ -31,7 +31,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
       {/* Home Page Structured Data (WebPage + FAQPage + Services) */}
       <JsonLd data={getHomePageJsonLd()} />
 

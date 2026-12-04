@@ -68,7 +68,7 @@ export default function ProjectsShowcasePage() {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#4f46e5] selection:text-white">
       <JsonLd data={getProjectsPageJsonLd()} />
       {/* 0. Top Worldwide Ticker & Header */}
       <WorldwideClientsBanner />
@@ -89,11 +89,11 @@ export default function ProjectsShowcasePage() {
             transition={{ duration: 0.4 }}
             className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6"
           >
-            <Link href="/" className="hover:text-[#305eff] transition-colors">
+            <Link href="/" className="hover:text-[#4f46e5] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            <span className="text-[#305eff] font-bold">Projects &amp; Web Applications</span>
+            <span className="text-[#4f46e5] font-bold">Projects &amp; Web Applications</span>
           </motion.div>
 
           {/* Headline and Intro */}
@@ -102,49 +102,51 @@ export default function ProjectsShowcasePage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#305eff] shadow-2xs mb-5"
+              className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#4f46e5] shadow-2xs mb-5"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#305eff]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#4f46e5]" />
               <span>ADVANCED WEB APPS &amp; ENTERPRISE AI SYSTEMS</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl font-display leading-[1.12]"
+              transition={{ duration: 0.45 }}
+              className="font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.01em] text-slate-950 sm:text-5xl lg:text-[3.5rem]"
             >
-              Advanced Web Applications, Custom SaaS &amp;{" "}
-              <span className="text-[#305eff]">Autonomous AI Systems</span>
+              Web Applications, Custom SaaS &amp;{" "}
+              <span className="text-primary">
+                Autonomous AI
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base"
             >
-              Hum high-performance <strong>Full-Stack Web Applications</strong>, real-time AI dashboards, custom SaaS platforms, aur autonomous agent orchestration pipelines develop karte hain. Kisi bhi project card par click karke uska complete architecture aur details dekhein.
+              Full-stack web apps, real-time AI dashboards, and autonomous workflow pipelines. Click any card to inspect its architecture.
             </motion.p>
 
             {/* Core Capability Highlights */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-slate-200/90 text-xs sm:text-sm font-semibold text-slate-700"
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="mt-7 flex flex-wrap items-center gap-3 border-t border-slate-200/90 pt-5 text-xs font-semibold text-slate-700"
             >
-              <span className="flex items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200">
-                <Code2 className="h-4 w-4 text-[#305eff]" />
-                Next.js 15 &amp; React 19 Web Apps
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5">
+                <Code2 className="h-3.5 w-3.5 text-[#4f46e5]" />
+                Next.js &amp; React Apps
               </span>
-              <span className="flex items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200">
-                <Server className="h-4 w-4 text-[#305eff]" />
-                Direct AWS / Cloud Private VPC
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5">
+                <Server className="h-3.5 w-3.5 text-[#4f46e5]" />
+                Private AWS Cloud
               </span>
-              <span className="flex items-center gap-2 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200">
-                <ShieldCheck className="h-4 w-4 text-[#305eff]" />
-                100% Client Source Code Ownership
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#4f46e5]" />
+                100% Code Ownership
               </span>
             </motion.div>
           </div>
@@ -163,7 +165,7 @@ export default function ProjectsShowcasePage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-[#305eff] text-white shadow-sm shadow-[#305eff]/25"
+                    ? "bg-[#4f46e5] text-white shadow-sm shadow-[#4f46e5]/25"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -180,7 +182,7 @@ export default function ProjectsShowcasePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects or stack..."
-              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#305eff]"
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#4f46e5]"
             />
             {searchQuery && (
               <button
@@ -201,7 +203,7 @@ export default function ProjectsShowcasePage() {
           {/* Grid Count & Help Label */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
-              <LayoutGrid className="h-4 w-4 text-[#305eff]" />
+              <LayoutGrid className="h-4 w-4 text-[#4f46e5]" />
               <span>
                 Showing {filteredProjects.length}{" "}
                 {filteredProjects.length === 1 ? "Project" : "Projects"}
@@ -228,7 +230,7 @@ export default function ProjectsShowcasePage() {
                   setSelectedCategory("all");
                   setSearchQuery("");
                 }}
-                className="mt-4 rounded-full bg-[#305eff] px-4 py-2 text-xs font-bold text-white shadow-sm"
+                className="mt-4 rounded-full bg-[#4f46e5] px-4 py-2 text-xs font-bold text-white shadow-sm"
               >
                 Reset Filters
               </button>
@@ -244,17 +246,17 @@ export default function ProjectsShowcasePage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
                   onClick={() => setSelectedProject(project)}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-[#305eff]/60 hover:shadow-xl hover:-translate-y-1 cursor-pointer overflow-hidden aspect-auto min-h-[400px]"
+                  className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-[#4f46e5]/60 hover:shadow-xl hover:-translate-y-1 cursor-pointer overflow-hidden aspect-auto min-h-[400px]"
                 >
                   {/* Top Ambient Glow on Hover */}
-                  <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#305eff]/10 blur-2xl transition-opacity opacity-0 group-hover:opacity-100 duration-500" />
+                  <div className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#4f46e5]/10 blur-2xl transition-opacity opacity-0 group-hover:opacity-100 duration-500" />
 
                   {/* Card Content Top */}
                   <div>
                     {/* Badges Row */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#305eff] border border-blue-200">
-                        <Sparkles className="h-3 w-3 text-[#305eff]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#4f46e5] border border-blue-200">
+                        <Sparkles className="h-3 w-3 text-[#4f46e5]" />
                         {project.badge}
                       </span>
                       {project.isAdvanceWebApp && (
@@ -271,7 +273,7 @@ export default function ProjectsShowcasePage() {
                     </p>
 
                     {/* Project Title */}
-                    <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 group-hover:text-[#305eff] transition-colors leading-snug">
+                    <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 group-hover:text-[#4f46e5] transition-colors leading-snug">
                       {project.title}
                     </h3>
 
@@ -315,9 +317,9 @@ export default function ProjectsShowcasePage() {
                     </div>
 
                     {/* Action Button */}
-                    <div className="flex items-center justify-between text-xs font-bold text-[#305eff] pt-1">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#4f46e5] pt-1">
                       <span>Click to view full details</span>
-                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-[#305eff] transition-transform group-hover:translate-x-1 group-hover:bg-[#305eff] group-hover:text-white">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-[#4f46e5] transition-transform group-hover:translate-x-1 group-hover:bg-[#4f46e5] group-hover:text-white">
                         <ArrowRight className="h-3.5 w-3.5" />
                       </div>
                     </div>
@@ -334,8 +336,8 @@ export default function ProjectsShowcasePage() {
         <div className="mx-auto max-w-7xl">
           <div className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50/60 via-white to-slate-50 p-8 sm:p-12 lg:p-16 shadow-lg shadow-blue-500/5">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-bold text-[#305eff] mb-4">
-                <Code2 className="h-3.5 w-3.5 text-[#305eff]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-bold text-[#4f46e5] mb-4">
+                <Code2 className="h-3.5 w-3.5 text-[#4f46e5]" />
                 CUSTOM WEB APP ENGINEERING
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 font-display leading-tight">
@@ -348,7 +350,7 @@ export default function ProjectsShowcasePage() {
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] mb-4">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">
@@ -360,7 +362,7 @@ export default function ProjectsShowcasePage() {
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] mb-4">
                   <Zap className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">
@@ -372,7 +374,7 @@ export default function ProjectsShowcasePage() {
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] mb-4">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">
@@ -397,7 +399,7 @@ export default function ProjectsShowcasePage() {
                     defaultNote: "Requesting custom Next.js/React full-stack web application development.",
                   })
                 }
-                className="rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer"
+                className="rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer"
               >
                 Discuss Web Application Project
               </button>
@@ -439,8 +441,8 @@ export default function ProjectsShowcasePage() {
 
               {/* Modal Top Tags */}
               <div className="flex flex-wrap items-center gap-2 mb-3 pr-10">
-                <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#305eff] border border-blue-200">
-                  <Sparkles className="h-3 w-3 text-[#305eff]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#4f46e5] border border-blue-200">
+                  <Sparkles className="h-3 w-3 text-[#4f46e5]" />
                   {selectedProject.badge}
                 </span>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
@@ -459,7 +461,7 @@ export default function ProjectsShowcasePage() {
               </h2>
               <div className="mt-2 flex items-center gap-3 text-xs font-semibold text-slate-500">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#305eff]" />
+                  <Clock className="h-3.5 w-3.5 text-[#4f46e5]" />
                   Turnaround: {selectedProject.timeline}
                 </span>
                 <span>&bull;</span>
@@ -493,8 +495,8 @@ export default function ProjectsShowcasePage() {
                 </div>
 
                 <div className="rounded-2xl border border-blue-200/80 bg-blue-50/30 p-5">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#305eff] flex items-center gap-1.5 mb-2">
-                    <span className="h-2 w-2 rounded-full bg-[#305eff]" />
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4f46e5] flex items-center gap-1.5 mb-2">
+                    <span className="h-2 w-2 rounded-full bg-[#4f46e5]" />
                     Engineered Custom Solution
                   </span>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -506,7 +508,7 @@ export default function ProjectsShowcasePage() {
               {/* Web App Core Features Checklist */}
               <div className="mt-8">
                 <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                  <Code2 className="h-4 w-4 text-[#305eff]" />
+                  <Code2 className="h-4 w-4 text-[#4f46e5]" />
                   Web Application &amp; UI Architecture Capabilities
                 </h3>
                 <div className="grid gap-2.5 sm:grid-cols-2">
@@ -515,7 +517,7 @@ export default function ProjectsShowcasePage() {
                       key={fIdx}
                       className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-[#305eff] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#4f46e5] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -525,7 +527,7 @@ export default function ProjectsShowcasePage() {
               {/* Technical Architecture Breakdown */}
               <div className="mt-8 rounded-2xl bg-slate-900 p-5 sm:p-6 text-white">
                 <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#668fff] mb-4 flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-[#305eff]" />
+                  <Terminal className="h-4 w-4 text-[#4f46e5]" />
                   Technical Stack &amp; Architecture Blueprint
                 </h3>
                 <div className="grid gap-3 text-xs sm:text-sm">
@@ -554,7 +556,7 @@ export default function ProjectsShowcasePage() {
 
               {/* Verified Client Feedback Quote */}
               <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#305eff]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[#4f46e5]">
                   <Quote className="h-5 w-5" />
                 </div>
                 <div>
@@ -586,7 +588,7 @@ export default function ProjectsShowcasePage() {
                       defaultNote: `Requesting custom architecture review and proposal based on: ${projectTitle}`,
                     });
                   }}
-                  className="w-full sm:w-auto rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-7 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer text-center"
+                  className="w-full sm:w-auto rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-7 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer text-center"
                 >
                   Request Similar Project Architecture
                 </button>

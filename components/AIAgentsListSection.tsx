@@ -13,6 +13,8 @@ import {
   Zap,
 } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { Card, CardContent, CardFooter, CardHeader, Badge, Button, Separator } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 type AIServiceItem = {
   id: string;
@@ -33,13 +35,13 @@ const CORE_SERVICES: AIServiceItem[] = [
     number: "01",
     category: "Customer Communication & CRM",
     badge: "Enterprise Messaging API",
-    title: "WhatsApp Business Automation & CRM Workflows",
+    title: "WhatsApp Business Automation",
     shortDescription:
-      "Automate your customer conversations on WhatsApp. Instant automated replies, lead capture, 24/7 client triage, catalog inquiries, and direct CRM sync.",
+      "Instant replies, lead qualification, 24/7 triage, and live CRM sync on WhatsApp.",
     keyBenefits: [
-      "Instant response time on WhatsApp for zero missed customer inquiries.",
-      "Automated lead qualification and live notification alerts.",
-      "Seamless sync with Google Sheets, CRMs, and payment confirmations.",
+      "Instant WhatsApp replies — zero missed leads",
+      "Automated lead scoring & live team alerts",
+      "Direct sync with Sheets, CRM & payments",
     ],
     techStack: "WhatsApp Cloud API + Make.com / n8n + Webhooks",
     icon: MessageSquare,
@@ -50,13 +52,13 @@ const CORE_SERVICES: AIServiceItem[] = [
     number: "02",
     category: "Telephony & Conversational AI",
     badge: "Sub-350ms Telephony",
-    title: "Real-Time Voice AI Calling & Reception Bots",
+    title: "Real-Time Voice AI Reception",
     shortDescription:
-      "Natural-sounding AI voice agents that handle inbound client phone calls, answer customer questions, qualify leads, and book calendar appointments 24/7.",
+      "Natural voice agents that answer calls, qualify leads, and book calendar slots 24/7.",
     keyBenefits: [
-      "Answers phone calls instantly without human operators on standby.",
-      "Low-latency natural conversational voice flow on live telephone lines.",
-      "Automatic calendar booking & lead record update after every call.",
+      "Answers inbound calls instantly 24/7",
+      "Sub-350ms natural voice conversation flow",
+      "Auto-books calendar slots & updates CRM",
     ],
     techStack: "Twilio SIP + ElevenLabs Turbo + Deepgram + Python",
     icon: PhoneCall,
@@ -69,11 +71,11 @@ const CORE_SERVICES: AIServiceItem[] = [
     badge: "Autonomous Reasoning",
     title: "Custom Autonomous AI Agents",
     shortDescription:
-      "Custom-engineered autonomous agents tailored to your business operations. Solves multi-step research, automated decision logic, scraping, and lead processing.",
+      "Purpose-built agents for multi-step research, decision logic, and lead processing.",
     keyBenefits: [
-      "Tailored 100% to your specific business logic and workflows.",
-      "Autonomous multi-step execution with deterministic verification guardrails.",
-      "Full source code ownership with zero recurring agency markups.",
+      "100% tailored to your internal workflows",
+      "Deterministic guardrails for safe execution",
+      "Full source code ownership — zero markups",
     ],
     techStack: "Python + LangChain / LangGraph + Claude 3.5 + OpenAI",
     icon: TrendingUp,
@@ -83,15 +85,15 @@ const CORE_SERVICES: AIServiceItem[] = [
     number: "04",
     category: "Data Sync & Business Intelligence",
     badge: "Live Data Intelligence",
-    title: "Platform & Google Sheets Sync with Sales Analytics & Alerts",
+    title: "Google Sheets & Sales Alerts",
     shortDescription:
-      "Connect disparate websites and platforms into automated Google Sheets. Live sales tracking, automated daily revenue analysis, and instant Slack/WhatsApp alerts.",
+      "Sync platforms into live Sheets with revenue tracking and instant Slack/WhatsApp alerts.",
     keyBenefits: [
-      "Real-time bi-directional sync between your platform and Google Sheets.",
-      "Automated sales trend analysis and threshold-based alert triggers.",
-      "Eliminates hours of manual bookkeeping, data re-entry, and error checking.",
+      "Real-time two-way platform & Sheets sync",
+      "Automated daily revenue & KPI alerts",
+      "Zero manual bookkeeping or data re-entry",
     ],
-    techStack: "Google Sheets API + Custom Webhooks + Python + Telegram/Slack Alert API",
+    techStack: "Google Sheets API + Custom Webhooks + Python + Slack Alert API",
     icon: FileText,
   },
   {
@@ -99,13 +101,13 @@ const CORE_SERVICES: AIServiceItem[] = [
     number: "05",
     category: "Marketing Automation",
     badge: "Unified Control Hub",
-    title: "Unified Social Media & Ads Management Automation",
+    title: "Social Media & Ads Hub",
     shortDescription:
-      "One centralized control center to manage, schedule, and automate posts, creatives, and ad campaigns across multiple channels without logging into separate accounts.",
+      "One control hub to schedule posts, manage creatives, and track campaigns automatically.",
     keyBenefits: [
-      "Schedule and broadcast content across multiple social platforms simultaneously.",
-      "Centralized ad monitoring and campaign status triggers from one dashboard.",
-      "Saves dozens of hours weekly on multi-channel content operations.",
+      "Schedule content across channels at once",
+      "Centralized ad alerts from one dashboard",
+      "Saves hours weekly on marketing ops",
     ],
     techStack: "Meta Graph API + Multi-Platform REST APIs + Make.com Hub",
     icon: Repeat,
@@ -115,13 +117,13 @@ const CORE_SERVICES: AIServiceItem[] = [
     number: "06",
     category: "Enterprise Integration",
     badge: "Complex Workflow Specialist",
-    title: "Complex Zapier & Make (Integromat) Workflow Orchestration",
+    title: "Zapier & Make Orchestration",
     shortDescription:
-      "Specialized in solving high-complexity automation challenges. When standard native integrations break or fall short, we build robust custom logic pipelines.",
+      "Resilient multi-app pipelines built to handle complex edge cases reliably 24/7.",
     keyBenefits: [
-      "Multi-branch conditional routing with automatic error handling and retries.",
-      "Transforms messy payloads and disparate data models cleanly across apps.",
-      "Production-ready pipelines that run seamlessly behind the scenes 24/7.",
+      "Conditional routing with auto-retry recovery",
+      "Cleanly transforms messy app payloads",
+      "Production-grade pipelines running 24/7",
     ],
     techStack: "Zapier Webhooks + Make.com (Integromat) + Custom API Scripts",
     icon: Zap,
@@ -135,128 +137,120 @@ export default function AIAgentsListSection() {
   return (
     <section
       id="services"
-      className="relative scroll-mt-24 border-t border-slate-200/80 bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="relative scroll-mt-24 border-b border-border bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       <div id="solutions-catalog" className="absolute -top-24" />
       <div id="ai-agents-catalog" className="absolute -top-24" />
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff]"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#305eff]" />
-            Enterprise AI Services Catalog
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl font-display"
-          >
-            Our Core AI Services &amp; Enterprise Solutions
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600"
-          >
-            We architect and deploy custom-tailored autonomous AI agents and intelligent workflows designed around your exact business model. 100% private cloud deployment with zero vendor lock-in.
-          </motion.p>
+        <div className="mb-12 max-w-3xl">
+          <Badge variant="subtle" className="mb-3">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>Enterprise AI Services Catalog</span>
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.5rem]">
+            Core AI Services &amp;{" "}
+            <span className="text-primary">
+              Solutions
+            </span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Custom AI agents and workflows built around your business — private cloud deployed with zero lock-in.
+          </p>
         </div>
 
-        {/* 5 Core Services Grid Layout */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CORE_SERVICES.map((service, idx) => {
             const Icon = service.icon;
-            const isFeatured = service.featured;
-
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
-                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className={`group relative flex flex-col justify-between rounded-3xl p-7 shadow-xs hover:shadow-xl transition-all ${
-                  isFeatured
-                    ? "border border-[#305eff]/50 bg-gradient-to-b from-blue-50/40 via-white to-white md:col-span-2 lg:col-span-1 shadow-blue-500/5 hover:border-[#305eff]"
-                    : "border border-slate-200/90 bg-white hover:border-[#305eff]/40"
-                }`}
+                transition={{ duration: 0.45, delay: idx * 0.07 }}
               >
-                <div>
-                  {/* Top Bar: Service Number + Category + Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] group-hover:bg-[#305eff] group-hover:text-white transition-colors duration-200">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="text-xs font-mono font-bold text-slate-400">
-                        SERVICE #{service.number}
-                      </span>
-                    </div>
-                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-[#305eff] border border-blue-200">
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#305eff] block mb-1">
-                    {service.category}
-                  </span>
-
-                  {/* Website Heading */}
-                  <h3 className="text-xl font-bold text-slate-900 leading-snug group-hover:text-[#305eff] transition-colors">
-                    {service.title}
-                  </h3>
-
-                  {/* Short Description */}
-                  <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {service.shortDescription}
-                  </p>
-
-                  {/* Key Benefits List */}
-                  <div className="mt-6 space-y-2.5 rounded-2xl bg-slate-50/80 p-4 border border-slate-100">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                      Key Business Benefits:
-                    </span>
-                    {service.keyBenefits.map((benefit, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
+                <Card
+                  className={cn(
+                    "group flex h-full flex-col justify-between rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-lift",
+                    service.featured
+                      ? "border-brand-300/80 bg-gradient-to-b from-accent/60 via-card to-card"
+                      : "border-border bg-card hover:border-brand-300"
+                  )}
+                >
+                  <div>
+                    <CardHeader className="p-6 pb-3">
+                      <div className="mb-4 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-200/80 bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span className="font-mono text-xs font-bold text-muted-foreground">
+                            #{service.number}
+                          </span>
+                        </div>
+                        <Badge variant="subtle" className="text-[10px]">
+                          {service.badge}
+                        </Badge>
                       </div>
-                    ))}
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                        {service.category}
+                      </span>
+                      <h3 className="mt-1 text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2 min-h-[3.25rem]">
+                        {service.title}
+                      </h3>
+                    </CardHeader>
+
+                    <CardContent className="px-6 pb-5">
+                      <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm line-clamp-2 min-h-[2.75rem]">
+                        {service.shortDescription}
+                      </p>
+
+                      <div className="mt-5 space-y-2 rounded-xl border border-border/80 bg-muted/50 p-4">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Key Business Benefits
+                        </span>
+                        {service.keyBenefits.map((benefit) => (
+                          <div
+                            key={benefit}
+                            className="flex items-start gap-2 text-xs font-medium text-foreground/90"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                            <span>{benefit}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
                   </div>
-                </div>
 
-                {/* Footer: Tech Stack + Direct Consultation CTA */}
-                <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-                  <span className="text-[10px] font-mono text-slate-400 truncate max-w-[170px]" title={service.techStack}>
-                    {service.techStack}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLeadModal({
-                        title: `Commission: ${service.title}`,
-                        source: `Services Catalog - ${service.title}`,
-                        planName: service.title,
-                        defaultNote: `Requesting custom architecture review for ${service.title}.`,
-                      })
-                    }
-                    className="inline-flex shrink-0 items-center gap-1.5 font-bold text-[#305eff] hover:text-[#1f47e0] group/btn cursor-pointer py-1"
-                  >
-                    <span>Get Service</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
-                  </button>
-                </div>
+                  <div>
+                    <Separator />
+                    <CardFooter className="flex items-center justify-between gap-3 px-6 py-4">
+                      <span
+                        className="max-w-[165px] truncate font-mono text-[10px] text-muted-foreground"
+                        title={service.techStack}
+                      >
+                        {service.techStack}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="text-primary hover:text-primary"
+                        onClick={() =>
+                          openLeadModal({
+                            title: `Commission: ${service.title}`,
+                            source: `Services Catalog - ${service.title}`,
+                            planName: service.title,
+                            defaultNote: `Requesting custom architecture review for ${service.title}.`,
+                          })
+                        }
+                      >
+                        <span>Get Service</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </CardFooter>
+                  </div>
+                </Card>
               </motion.div>
             );
           })}

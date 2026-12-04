@@ -2,71 +2,84 @@
 
 import { motion } from "motion/react";
 import { Globe, Server, Eye } from "lucide-react";
+import { SpotlightCard, Badge } from "@/components/ui";
 
 const STRATEGIC_PILLARS = [
   {
     icon: Globe,
+    step: "01",
     title: "Rapid Time-to-Value",
     description:
-      "Production-ready custom AI agents and enterprise orchestration pipelines architected and deployed to your private cloud in under 14 business days.",
+      "Production AI agents and pipelines deployed to your private cloud in under 14 days.",
   },
   {
     icon: Server,
+    step: "02",
     title: "Zero-Touch Operational Automation",
     description:
-      "Autonomous event-driven pipelines handle lead qualification, invoice processing, CRM synchronization, and multi-channel follow-ups 24/7/365.",
+      "Event-driven pipelines automate lead triage, invoices, CRM sync, and follow-ups 24/7.",
   },
   {
     icon: Eye,
+    step: "03",
     title: "Predictive Telemetry & Full IP Ownership",
     description:
-      "100% source code handover with complete Git repositories. Full observability, deterministic guardrails, and zero recurring agency platform markups.",
+      "100% Git source code handover with full observability and zero recurring agency markups.",
   },
 ];
 
 export default function StrategicPillarsRow() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-b border-slate-200/80">
+    <section className="border-b border-border bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading matching Reference Image */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="max-w-3xl mb-14"
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="mb-12 max-w-3xl"
         >
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-            Build a future-ready enterprise with intelligent automation
+          <Badge variant="subtle" className="mb-3">
+            Strategic Foundation
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.45rem]">
+            Build a future-ready business with{" "}
+            <span className="text-primary">
+              zero friction
+            </span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Eliminate operational friction and manual bottlenecks with enterprise-grade reliability and security.
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Enterprise-grade reliability, clean code ownership, and predictable delivery.
           </p>
         </motion.div>
 
-        {/* 3 Columns Layout with Crisp Blue Icons in Subtle Bordered Cards */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {STRATEGIC_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 25 }}
+                key={pillar.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                className="flex flex-col items-start group rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs hover:border-[#305eff]/40 hover:shadow-xl transition-all"
+                transition={{ duration: 0.45, delay: idx * 0.1, ease: "easeOut" }}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-[#305eff] mb-6 transition-all duration-200 group-hover:scale-105 group-hover:bg-[#305eff] group-hover:text-white shadow-2xs">
-                  <Icon className="h-6 w-6 stroke-[1.75]" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#305eff] transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {pillar.description}
-                </p>
+                <SpotlightCard className="group h-full p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-200/80 bg-accent text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="h-6 w-6 stroke-[1.75]" />
+                    </div>
+                    <span className="font-mono text-xs font-bold text-muted-foreground">
+                      /{pillar.step}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground transition-colors group-hover:text-primary">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {pillar.description}
+                  </p>
+                </SpotlightCard>
               </motion.div>
             );
           })}

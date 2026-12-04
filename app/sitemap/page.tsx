@@ -75,7 +75,7 @@ export default function SitemapPage() {
               "Production-grade LangGraph finite state machines replacing non-deterministic prompt chains.",
             href: "/blog/deterministic-multi-agent-state-machines",
             badge: "LANGGRAPH",
-            badgeColor: "bg-blue-50 text-[#305eff] border-blue-200",
+            badgeColor: "bg-blue-50 text-[#4f46e5] border-blue-200",
             meta: "Swarm • Multi-Agent",
           },
           {
@@ -130,7 +130,7 @@ export default function SitemapPage() {
               "Custom AI Agents & Intelligent Workflow Automation Studio master landing interface.",
             href: "/",
             badge: "MAIN HUB",
-            badgeColor: "bg-blue-50 text-[#305eff] border-blue-200",
+            badgeColor: "bg-blue-50 text-[#4f46e5] border-blue-200",
           },
           {
             title: "AI Solutions Catalog",
@@ -176,7 +176,7 @@ export default function SitemapPage() {
               "Central portal containing all published architectural guides, technical deep-dives, and benchmarks.",
             href: "/blog",
             badge: "ALL ARTICLES",
-            badgeColor: "bg-blue-50 text-[#305eff] border-blue-200",
+            badgeColor: "bg-blue-50 text-[#4f46e5] border-blue-200",
           },
           ...BLOG_POSTS.map((post) => ({
             title: post.title,
@@ -288,18 +288,18 @@ export default function SitemapPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 selection:bg-[#305eff] selection:text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 selection:bg-[#4f46e5] selection:text-white flex flex-col font-sans">
       <WorldwideClientsBanner />
       <EcosystemHeader />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link href="/" className="hover:text-[#305eff] transition-colors">
+          <Link href="/" className="hover:text-[#4f46e5] transition-colors">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="text-[#305eff]">Directory &amp; Sitemap</span>
+          <span className="text-[#4f46e5]">Directory &amp; Sitemap</span>
         </nav>
 
         {/* Hero Section */}
@@ -308,19 +308,19 @@ export default function SitemapPage() {
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
-              backgroundImage: `radial-gradient(#305eff 1px, transparent 1px)`,
+              backgroundImage: `radial-gradient(#4f46e5 1px, transparent 1px)`,
               backgroundSize: "20px 20px",
             }}
           />
 
           <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3 py-1 text-xs font-bold text-[#305eff] shadow-2xs mb-4">
-              <Compass className="h-3.5 w-3.5 text-[#305eff]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-3 py-1 text-xs font-bold text-[#4f46e5] shadow-2xs mb-4">
+              <Compass className="h-3.5 w-3.5 text-[#4f46e5]" />
               Architectural Index &amp; Directory
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
               Website Structure &amp;{" "}
-              <span className="text-[#305eff]">AI Systems Sitemap</span>
+              <span className="text-[#4f46e5]">AI Systems Sitemap</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
               Explore the complete hierarchy of TCB autonomous AI agent runtimes, enterprise workflow pipelines,
@@ -334,13 +334,13 @@ export default function SitemapPage() {
                 <span>{totalIndexedLinks} Verified Endpoints</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 shadow-2xs">
-                <Bot className="h-3.5 w-3.5 text-[#305eff]" />
+                <Bot className="h-3.5 w-3.5 text-[#4f46e5]" />
                 <span>6 Core AI Blueprints</span>
               </div>
               <button
                 onClick={handleCopyXml}
                 type="button"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/80 px-3 py-1.5 font-bold text-[#305eff] hover:bg-blue-100/80 transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/80 px-3 py-1.5 font-bold text-[#4f46e5] hover:bg-blue-100/80 transition-colors shadow-2xs"
               >
                 {copiedXml ? (
                   <>
@@ -349,7 +349,7 @@ export default function SitemapPage() {
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5 text-[#305eff]" />
+                    <Copy className="h-3.5 w-3.5 text-[#4f46e5]" />
                     <span>Copy /sitemap.xml Link</span>
                   </>
                 )}
@@ -369,7 +369,7 @@ export default function SitemapPage() {
                 placeholder="Search any page, architecture (e.g. 'voice', 'rag', 'n8n', 'ocr')..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-10 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none transition-all"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-10 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none transition-all"
               />
               {searchQuery && (
                 <button
@@ -397,7 +397,7 @@ export default function SitemapPage() {
                     onClick={() => setSelectedFilter(filter.id)}
                     className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                       isActive
-                        ? "bg-[#305eff] text-white shadow-xs"
+                        ? "bg-[#4f46e5] text-white shadow-xs"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
                     }`}
                   >
@@ -423,7 +423,7 @@ export default function SitemapPage() {
                   setSearchQuery("");
                   setSelectedFilter("all");
                 }}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#305eff] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#4f46e5] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs"
               >
                 Reset Search
               </button>
@@ -439,7 +439,7 @@ export default function SitemapPage() {
                   {/* Category Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5 mb-6">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] border border-blue-100 shrink-0">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] border border-blue-100 shrink-0">
                         <IconComponent className="h-5 w-5" />
                       </div>
                       <div>
@@ -468,20 +468,20 @@ export default function SitemapPage() {
                         href={item.href}
                         target={item.isExternal ? "_blank" : undefined}
                         rel={item.isExternal ? "noopener noreferrer" : undefined}
-                        className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#305eff]/40 hover:bg-white hover:shadow-md"
+                        className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4f46e5]/40 hover:bg-white hover:shadow-md"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2 mb-2">
                             {item.badge && (
                               <span
                                 className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold border uppercase tracking-wider ${
-                                  item.badgeColor || "bg-blue-50 text-[#305eff] border-blue-200"
+                                  item.badgeColor || "bg-blue-50 text-[#4f46e5] border-blue-200"
                                 }`}
                               >
                                 {item.badge}
                               </span>
                             )}
-                            <div className="text-slate-400 transition-colors group-hover:text-[#305eff] shrink-0 ml-auto">
+                            <div className="text-slate-400 transition-colors group-hover:text-[#4f46e5] shrink-0 ml-auto">
                               {item.isExternal ? (
                                 <ExternalLink className="h-3.5 w-3.5" />
                               ) : (
@@ -490,7 +490,7 @@ export default function SitemapPage() {
                             </div>
                           </div>
 
-                          <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#305eff] transition-colors leading-snug">
+                          <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#4f46e5] transition-colors leading-snug">
                             {item.title}
                           </h3>
                           <p className="mt-1 text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -500,7 +500,7 @@ export default function SitemapPage() {
 
                         {/* Link Footer Meta */}
                         <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-400">
-                          <code className="text-[#305eff] font-mono text-[10px] truncate max-w-[180px]">
+                          <code className="text-[#4f46e5] font-mono text-[10px] truncate max-w-[180px]">
                             {item.href}
                           </code>
                           {item.meta && (
@@ -519,7 +519,7 @@ export default function SitemapPage() {
         </div>
 
         {/* Enterprise Architecture Consultation CTA */}
-        <div className="mt-12 rounded-3xl border border-blue-200 bg-linear-to-r from-blue-600 via-[#305eff] to-indigo-700 p-8 sm:p-10 text-white shadow-xl shadow-blue-500/10">
+        <div className="mt-12 rounded-3xl border border-blue-200 bg-linear-to-r from-blue-600 via-[#4f46e5] to-indigo-700 p-8 sm:p-10 text-white shadow-xl shadow-blue-500/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="max-w-2xl text-center md:text-left">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold mb-3 backdrop-blur-xs">
@@ -545,7 +545,7 @@ export default function SitemapPage() {
                   })
                 }
                 type="button"
-                className="w-full sm:w-auto rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#305eff] hover:bg-blue-50 transition-all shadow-md active:scale-95 text-center"
+                className="w-full sm:w-auto rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#4f46e5] hover:bg-blue-50 transition-all shadow-md active:scale-95 text-center"
               >
                 Book Architecture Audit
               </button>

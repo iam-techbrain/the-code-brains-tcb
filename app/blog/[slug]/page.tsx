@@ -97,11 +97,11 @@ export default function BlogPostPage({ params }: PageProps) {
   ).slice(0, 2);
 
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#305eff] selection:text-white">
+    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-white text-slate-900 antialiased selection:bg-[#4f46e5] selection:text-white">
       <JsonLd data={getBlogPostJsonLd(post)} />
       {/* Real-Time Scroll Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#305eff] to-[#1f47e0] z-50 transition-all duration-100 ease-out"
+        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#4f46e5] to-[#4338ca] z-50 transition-all duration-100 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
 
@@ -114,11 +114,11 @@ export default function BlogPostPage({ params }: PageProps) {
         <div className="mx-auto max-w-5xl">
           {/* Breadcrumb Navigation */}
           <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link href="/" className="hover:text-[#305eff] transition-colors">
+            <Link href="/" className="hover:text-[#4f46e5] transition-colors">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            <Link href="/blog" className="hover:text-[#305eff] transition-colors">
+            <Link href="/blog" className="hover:text-[#4f46e5] transition-colors">
               Blog
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
@@ -129,7 +129,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
           {/* Meta Badges */}
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="rounded-full bg-blue-50 border border-blue-200/90 px-3.5 py-1 text-xs font-bold text-[#305eff]">
+            <span className="rounded-full bg-blue-50 border border-blue-200/90 px-3.5 py-1 text-xs font-bold text-[#4f46e5]">
               {post.category}
             </span>
             <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
@@ -176,7 +176,7 @@ export default function BlogPostPage({ params }: PageProps) {
               <button
                 type="button"
                 onClick={copyShareLink}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#305eff] hover:text-[#305eff] shadow-2xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#4f46e5] hover:text-[#4f46e5] shadow-2xs transition-colors cursor-pointer"
               >
                 {copiedLink ? (
                   <>
@@ -203,7 +203,7 @@ export default function BlogPostPage({ params }: PageProps) {
                     "_blank"
                   );
                 }}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-[#305eff] hover:border-[#305eff] shadow-2xs transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-[#4f46e5] hover:border-[#4f46e5] shadow-2xs transition-colors cursor-pointer"
                 title="Share on X / Twitter"
               >
                 <Twitter className="h-3.5 w-3.5" />
@@ -219,7 +219,7 @@ export default function BlogPostPage({ params }: PageProps) {
                     "_blank"
                   );
                 }}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-[#305eff] hover:border-[#305eff] shadow-2xs transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-[#4f46e5] hover:border-[#4f46e5] shadow-2xs transition-colors cursor-pointer"
                 title="Share on LinkedIn"
               >
                 <Linkedin className="h-3.5 w-3.5" />
@@ -234,8 +234,8 @@ export default function BlogPostPage({ params }: PageProps) {
         <div className="mx-auto max-w-5xl">
           {/* Executive Summary / Key Takeaways Box */}
           <div className="mb-12 rounded-3xl border border-blue-200/90 bg-blue-50/50 p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#305eff] mb-3">
-              <Zap className="h-4 w-4 text-[#305eff]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4f46e5] mb-3">
+              <Zap className="h-4 w-4 text-[#4f46e5]" />
               <span>Executive Summary &amp; Key Architectural Takeaways</span>
             </div>
             <div className="space-y-3">
@@ -252,7 +252,7 @@ export default function BlogPostPage({ params }: PageProps) {
             {/* Left Main Article Column */}
             <article className="lg:col-span-8 text-slate-800 leading-relaxed text-sm sm:text-base space-y-8">
               {/* Introduction */}
-              <p className="text-base sm:text-lg leading-relaxed text-slate-700 font-normal border-l-4 border-[#305eff] pl-4 italic">
+              <p className="text-base sm:text-lg leading-relaxed text-slate-700 font-normal border-l-4 border-[#4f46e5] pl-4 italic">
                 {post.content.introduction}
               </p>
 
@@ -281,7 +281,7 @@ export default function BlogPostPage({ params }: PageProps) {
                       }`}
                     >
                       <div className="text-xs font-mono font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                        <Sparkles className="h-3.5 w-3.5 text-[#305eff]" />
+                        <Sparkles className="h-3.5 w-3.5 text-[#4f46e5]" />
                         <span>{section.callout.title}</span>
                       </div>
                       <p className="text-xs sm:text-sm font-mono opacity-90 leading-relaxed">
@@ -329,7 +329,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   {section.diagram && (
                     <div className="my-6 rounded-2xl border border-slate-200/90 bg-slate-50/80 p-5">
                       <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                        <Layers className="h-3.5 w-3.5 text-[#305eff]" />
+                        <Layers className="h-3.5 w-3.5 text-[#4f46e5]" />
                         <span>{section.diagram.title}</span>
                       </div>
                       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 overflow-x-auto py-2">
@@ -338,7 +338,7 @@ export default function BlogPostPage({ params }: PageProps) {
                             <div
                               className={`rounded-xl border p-3 text-center min-w-[120px] shadow-2xs ${
                                 node.highlight
-                                  ? "bg-blue-50/90 border-blue-200 text-[#305eff]"
+                                  ? "bg-blue-50/90 border-blue-200 text-[#4f46e5]"
                                   : "bg-white border-slate-200 text-slate-800"
                               }`}
                             >
@@ -348,7 +348,7 @@ export default function BlogPostPage({ params }: PageProps) {
                               </div>
                             </div>
                             {nIdx < section.diagram!.nodes.length - 1 && (
-                              <span className="text-[#305eff] font-bold hidden sm:inline">
+                              <span className="text-[#4f46e5] font-bold hidden sm:inline">
                                 ➔
                               </span>
                             )}
@@ -389,7 +389,7 @@ export default function BlogPostPage({ params }: PageProps) {
                 {/* Table of Contents Box */}
                 <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-4 pb-2 border-b border-slate-100">
-                    <BookOpen className="h-4 w-4 text-[#305eff]" />
+                    <BookOpen className="h-4 w-4 text-[#4f46e5]" />
                     <span>Table of Contents</span>
                   </div>
 
@@ -402,7 +402,7 @@ export default function BlogPostPage({ params }: PageProps) {
                           href={`#${item.id}`}
                           className={`block py-1.5 px-3 rounded-xl text-xs transition-all font-medium ${
                             isActive
-                              ? "bg-blue-50 text-[#305eff] font-bold border-l-2 border-[#305eff]"
+                              ? "bg-blue-50 text-[#4f46e5] font-bold border-l-2 border-[#4f46e5]"
                               : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                           }`}
                         >
@@ -428,7 +428,7 @@ export default function BlogPostPage({ params }: PageProps) {
                       <div className="text-sm font-bold text-slate-900">
                         {post.author.name}
                       </div>
-                      <div className="text-xs text-[#305eff] font-semibold">
+                      <div className="text-xs text-[#4f46e5] font-semibold">
                         {post.author.role}
                       </div>
                     </div>
@@ -440,7 +440,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
                 {/* Sticky Consultation Callout Box */}
                 <div className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50/40 p-5 sm:p-6 shadow-sm">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#305eff] uppercase tracking-wider mb-2">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#4f46e5] uppercase tracking-wider mb-2">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Private Cloud Deployment
                   </span>
@@ -460,7 +460,7 @@ export default function BlogPostPage({ params }: PageProps) {
                         defaultNote: `Inquiring about deploying architecture described in article: ${post.title}`,
                       })
                     }
-                    className="mt-4 w-full inline-flex items-center justify-center rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-[#305eff]/20 transition-all cursor-pointer"
+                    className="mt-4 w-full inline-flex items-center justify-center rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-[#4f46e5]/20 transition-all cursor-pointer"
                   >
                     <span>Schedule Architecture Review</span>
                   </button>
@@ -477,7 +477,7 @@ export default function BlogPostPage({ params }: PageProps) {
           <div className="mx-auto max-w-5xl">
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <span className="text-xs font-mono font-extrabold uppercase tracking-widest text-[#305eff]">
+                <span className="text-xs font-mono font-extrabold uppercase tracking-widest text-[#4f46e5]">
                   CONTINUE READING
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-1 font-display">
@@ -487,7 +487,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
               <Link
                 href="/blog"
-                className="text-xs font-bold text-[#305eff] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#4f46e5] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>View All Articles</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -499,11 +499,11 @@ export default function BlogPostPage({ params }: PageProps) {
                 <Link
                   key={relPost.slug}
                   href={`/blog/${relPost.slug}`}
-                  className="group rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs hover:border-[#305eff]/50 hover:shadow-lg transition-all flex flex-col justify-between"
+                  className="group rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs hover:border-[#4f46e5]/50 hover:shadow-lg transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[10px] font-bold text-[#305eff]">
+                      <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[10px] font-bold text-[#4f46e5]">
                         {relPost.category}
                       </span>
                       <span className="text-[11px] text-slate-500 flex items-center gap-1">
@@ -512,7 +512,7 @@ export default function BlogPostPage({ params }: PageProps) {
                       </span>
                     </div>
 
-                    <h4 className="text-base font-bold tracking-tight text-slate-900 group-hover:text-[#305eff] transition-colors leading-snug font-display">
+                    <h4 className="text-base font-bold tracking-tight text-slate-900 group-hover:text-[#4f46e5] transition-colors leading-snug font-display">
                       {relPost.title}
                     </h4>
 
@@ -525,7 +525,7 @@ export default function BlogPostPage({ params }: PageProps) {
                     <span className="text-slate-500 font-medium">
                       By {relPost.author.name}
                     </span>
-                    <span className="font-bold text-[#305eff] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span className="font-bold text-[#4f46e5] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                       <span>Read Deep-Dive</span>
                       <ArrowRight className="h-3 w-3" />
                     </span>

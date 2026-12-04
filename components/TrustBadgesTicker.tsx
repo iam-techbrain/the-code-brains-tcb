@@ -7,8 +7,8 @@ export default function TrustBadgesTicker() {
     { title: "ABDM Compliant", desc: "Ayushman Bharat M1/M2/M3", icon: ShieldCheck, color: "text-brand-500" },
     { title: "AWS Cloud 99.95%", desc: "High Availability & Uptime", icon: Cloud, color: "text-brand-500" },
     { title: "256-bit Encryption", desc: "HIPAA Grade Compliance", icon: Lock, color: "text-brand-500" },
-    { title: "41+ Live Deployments", desc: "Verified Production Workflows", icon: CheckCircle2, color: "text-brand-500" },
-    { title: "Real-Time Sync", desc: "Sheets, CRMs & Voice Bots", icon: Zap, color: "text-brand-500" },
+    { title: "7+ Client Projects", desc: "Verified Production Builds", icon: CheckCircle2, color: "text-brand-500" },
+    { title: "11+ Automation Setups", desc: "n8n, Make, Zapier & Voice Bots", icon: Zap, color: "text-brand-500" },
     { title: "Automated Daily Backups", desc: "Zero Data Loss Guarantee", icon: Server, color: "text-brand-500" },
   ];
 

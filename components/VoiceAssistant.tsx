@@ -266,8 +266,8 @@ export default function VoiceAssistant() {
                     Gemini Live
                   </span>
                 </h4>
-                <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#305eff]">
-                  <span className="h-2 w-2 rounded-full bg-[#305eff]" />
+                <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#4f46e5]">
+                  <span className="h-2 w-2 rounded-full bg-[#4f46e5]" />
                   English Voice Engine
                 </div>
               </div>
@@ -275,7 +275,7 @@ export default function VoiceAssistant() {
 
             <div className="flex items-center gap-2">
               {/* Language Pill */}
-              <div className="flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-[#305eff]">
+              <div className="flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-[#4f46e5]">
                 <span>English Only</span>
               </div>
 
@@ -309,7 +309,7 @@ export default function VoiceAssistant() {
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs transition-all ${
                   isListening
                     ? "bg-red-500 text-white"
-                    : "bg-[#305eff] text-white hover:bg-[#1f47e0]"
+                    : "bg-[#4f46e5] text-white hover:bg-[#4338ca]"
                 }`}
               >
                 {isListening ? <Mic className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
@@ -325,8 +325,8 @@ export default function VoiceAssistant() {
             </div>
 
             {isThinking && (
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#305eff]">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#305eff]" />
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#4f46e5]">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4f46e5]" />
                 AI is thinking...
               </div>
             )}
@@ -352,7 +352,7 @@ export default function VoiceAssistant() {
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="Ask anything in English or type here..."
-              className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:outline-hidden"
+              className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:outline-hidden"
             />
             <button
               type="submit"
@@ -397,7 +397,7 @@ export default function VoiceAssistant() {
         className={`group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border shadow-xl transition-all duration-300 ${
           isListening
             ? "border-red-400 bg-red-500 text-white shadow-red-500/40 ring-4 ring-red-500/20 scale-105"
-            : "border-[#305eff] bg-[#305eff] text-white hover:bg-[#1f47e0] hover:scale-105 active:scale-95 shadow-lg shadow-[#305eff]/30"
+            : "border-[#4f46e5] bg-[#4f46e5] text-white hover:bg-[#4338ca] hover:scale-105 active:scale-95 shadow-lg shadow-[#4f46e5]/30"
         }`}
       >
         {isListening ? (

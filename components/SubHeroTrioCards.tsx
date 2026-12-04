@@ -3,29 +3,33 @@
 import { motion } from "motion/react";
 import { ArrowRight, PhoneCall, Workflow, Database } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { SpotlightCard, Button, Badge, Separator } from "@/components/ui";
 
 const TRIO_ITEMS = [
   {
     icon: PhoneCall,
+    tag: "Voice AI",
     title: "Autonomous Voice Telephony",
     description:
-      "Deploy low-latency conversational AI agents for inbound customer reception, 24/7 lead qualification, and appointment setting via Twilio & ElevenLabs.",
+      "Low-latency AI voice agents for inbound reception, 24/7 lead qualification, and appointment booking.",
     ctaText: "Explore Voice AI",
     modalSubject: "Autonomous Voice Telephony Agent",
   },
   {
     icon: Workflow,
+    tag: "Orchestration",
     title: "Multi-System Workflow Orchestration",
     description:
-      "Connect disparate CRMs, billing systems, Google Sheets, and databases with event-driven n8n and Make pipelines that eliminate manual data coordination.",
+      "Connect CRMs, billing tools, and Google Sheets with event-driven n8n and Make workflows.",
     ctaText: "View Workflows",
     modalSubject: "Enterprise Workflow Orchestration (n8n/Make)",
   },
   {
     icon: Database,
+    tag: "Private RAG",
     title: "Enterprise RAG & Knowledge Vaults",
     description:
-      "Transform private documents, contracts, and database tables into real-time vector search embeddings (Pinecone/Qdrant) for 100% hallucination-free accuracy.",
+      "Turn private documents and databases into real-time vector search with zero hallucination.",
     ctaText: "Explore Knowledge RAG",
     modalSubject: "Enterprise RAG Vector Knowledge Vault",
   },
@@ -35,66 +39,78 @@ export default function SubHeroTrioCards() {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 border-b border-slate-200/80">
+    <section className="border-b border-slate-200/80 bg-gradient-to-b from-white to-[#F4F6FB]/70 px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading matching Reference Image */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="max-w-3xl"
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="mx-auto max-w-3xl text-center"
         >
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-            Accelerate your operational transformation with intelligent automation
+          <Badge variant="subtle" className="mb-3">
+            Core Architecture Paths
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-slate-950 sm:text-3xl lg:text-[2.5rem] leading-tight">
+            Accelerate operations with{" "}
+            <span className="text-primary">
+              intelligent automation
+            </span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Choose the right architecture path for your operational needs
+            Three core systems engineered around your existing stack and private cloud.
           </p>
         </motion.div>
 
-        {/* 3 Clean White Cards Row with Staggered Motion */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TRIO_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 25 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs hover:border-[#305eff]/40 hover:shadow-xl transition-all"
+                transition={{ duration: 0.45, delay: idx * 0.1, ease: "easeOut" }}
+                className="h-full"
               >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] mb-6 group-hover:bg-[#305eff] group-hover:text-white transition-colors duration-200">
-                    <Icon className="h-5 w-5" />
+                <SpotlightCard className="group flex h-full flex-col justify-between rounded-3xl border-white/90 bg-white/85 p-6 sm:p-7 shadow-[0_14px_40px_-18px_rgba(15,23,42,0.12)] backdrop-blur-md transition-all hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-lift">
+                  <div>
+                    <div className="mb-5 flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-indigo-200/80 bg-indigo-50 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <Badge variant="secondary" className="text-[10px]">
+                        {item.tag}
+                      </Badge>
+                    </div>
+                    <h3 className="text-lg font-bold tracking-tight text-slate-950 transition-colors group-hover:text-primary line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 line-clamp-2">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#305eff] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
 
-                <div className="mt-8 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLeadModal({
-                        title: `Consultation: ${item.title}`,
-                        source: `Trio Card - ${item.title}`,
-                        planName: item.modalSubject,
-                      })
-                    }
-                    className="inline-flex items-center justify-center rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:shadow-md transition-all active:scale-95 cursor-pointer"
-                  >
-                    <span>{item.ctaText}</span>
-                    <ArrowRight className="ml-1.5 h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
-                </div>
+                  <div className="mt-7">
+                    <Separator className="mb-5" />
+                    <Button
+                      type="button"
+                      variant="default"
+                      size="pill"
+                      onClick={() =>
+                        openLeadModal({
+                          title: `Consultation: ${item.title}`,
+                          source: `Trio Card - ${item.title}`,
+                          planName: item.modalSubject,
+                        })
+                      }
+                    >
+                      <span>{item.ctaText}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Button>
+                  </div>
+                </SpotlightCard>
               </motion.div>
             );
           })}

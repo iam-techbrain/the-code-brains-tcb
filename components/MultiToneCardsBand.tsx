@@ -3,31 +3,32 @@
 import { motion } from "motion/react";
 import { ArrowRight, Cloud, Code2, Lock, Activity, Sparkles } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { SpotlightCard, Badge, Button, Separator } from "@/components/ui";
 
 const FOUR_CARDS = [
   {
     icon: Cloud,
     title: "Private Cloud Deployment",
-    desc: "Deployments run directly on your own AWS EC2 / VPS environment with zero recurring agency hosting markups.",
+    desc: "Runs directly on your own AWS or VPS cloud with zero recurring agency hosting markups.",
     badge: "AWS / GCP VPC",
   },
   {
     icon: Code2,
     title: "100% Source Code Handover",
-    desc: "Complete Git repository handover including Docker scripts, n8n JSON workflows, and fine-tuned prompt templates.",
+    desc: "Full Git repo handover including Docker scripts, n8n workflows, and prompt templates.",
     badge: "Full IP Ownership",
   },
   {
     icon: Lock,
     title: "Zero Vendor Lock-in",
-    desc: "Direct API key ownership with OpenAI, Anthropic, Twilio & Meta. Your business owns 100% of all data and intellectual property.",
-    badge: "Zero Margin Markup",
+    desc: "Direct API ownership with OpenAI, Anthropic, Twilio, and Meta — 100% yours.",
+    badge: "Zero Markup",
   },
   {
     icon: Activity,
     title: "Real-Time Telemetry & SLA",
-    desc: "Comprehensive LangSmith and OpenTelemetry monitoring with dedicated senior solutions architect SLA support.",
-    badge: "99.9% Uptime SLA",
+    desc: "Live LangSmith and OpenTelemetry monitoring backed by dedicated architect SLA support.",
+    badge: "99.9% SLA",
   },
 ];
 
@@ -35,76 +36,72 @@ export default function MultiToneCardsBand() {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 border-b border-slate-200/80">
+    <section className="border-b border-border bg-muted/40 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="max-w-2xl mb-10"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff] mb-3">
-            <Sparkles className="h-3.5 w-3.5 text-[#305eff]" />
-            <span>ENGINEERING STANDARDS</span>
-          </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <div className="mb-10 max-w-2xl">
+          <Badge variant="subtle" className="mb-3 uppercase tracking-wider text-[11px]">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>Engineering Standards</span>
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             Enterprise foundation built for scale and security
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-muted-foreground">
             Engineered to enterprise standards with strict governance, data isolation, and total autonomy.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 4 Clean White Cards Grid with Subtle Secondary Borders */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FOUR_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 25 }}
+                key={card.title}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                className="group relative flex flex-col justify-between rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/90 shadow-xs hover:border-[#305eff]/40 hover:shadow-2xl transition-all"
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#305eff] border border-blue-100 group-hover:bg-[#305eff] group-hover:text-white transition-colors duration-200">
-                      <Icon className="h-5 w-5" />
+                <SpotlightCard className="group flex h-full flex-col justify-between p-6 transition-all hover:-translate-y-1 hover:shadow-lift">
+                  <div>
+                    <div className="mb-5 flex items-center justify-between gap-2">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-200/80 bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <Badge variant="subtle" className="text-[10px]">
+                        {card.badge}
+                      </Badge>
                     </div>
-                    <span className="text-[10px] font-bold text-[#305eff] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
-                      {card.badge}
-                    </span>
+
+                    <h3 className="text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-lg line-clamp-2">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm line-clamp-2">
+                      {card.desc}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-bold tracking-tight text-slate-900 group-hover:text-[#305eff] transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600">
-                    {card.desc}
-                  </p>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLeadModal({
-                        title: `Enterprise Details: ${card.title}`,
-                        source: `Multi-Tone Band - ${card.title}`,
-                        defaultNote: `Inquiring about ${card.title} specifications.`,
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#305eff] hover:text-[#1f47e0] transition-all cursor-pointer group"
-                  >
-                    <span>Explore details</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                </div>
+                  <div className="mt-6">
+                    <Separator className="mb-4" />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="h-auto px-0 text-primary hover:bg-transparent hover:text-brand-700"
+                      onClick={() =>
+                        openLeadModal({
+                          title: `Enterprise Details: ${card.title}`,
+                          source: `Multi-Tone Band - ${card.title}`,
+                          defaultNote: `Inquiring about ${card.title} specifications.`,
+                        })
+                      }
+                    >
+                      <span>Explore details</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Button>
+                  </div>
+                </SpotlightCard>
               </motion.div>
             );
           })}

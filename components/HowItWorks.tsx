@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
+import { Card, CardContent, Badge, Button, Separator } from "@/components/ui";
 
 type RoadmapStep = {
   num: string;
@@ -106,45 +107,31 @@ export default function HowItWorks() {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section id="how-it-works" className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-slate-200/80">
+    <section
+      id="how-it-works"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#305eff]"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#305eff]" />
-            HOW IT WORKS • 5-STEP DELIVERY LIFECYCLE
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl font-display"
-          >
-            How It Works: Our 5-Step AI Automation Roadmap
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed"
-          >
-            From your initial business operations audit to production launch on your private enterprise cloud in under 14 business days.
-          </motion.p>
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <Badge variant="subtle" className="mb-3 uppercase tracking-wider text-[11px]">
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
+            <span>How It Works &bull; 5-Step Delivery Lifecycle</span>
+          </Badge>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.5rem]">
+            Our 5-Step AI{" "}
+            <span className="text-primary">
+              Delivery Roadmap
+            </span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            From initial operations audit to private cloud launch in under 14 business days.
+          </p>
         </div>
 
-        {/* 5-Step Winding Roadmap (Matches Reference Image Layout) */}
-        <div className="relative max-w-4xl mx-auto space-y-12">
-          {/* Central subtle vertical connecting line on mobile/desktop */}
+        <div className="relative mx-auto max-w-4xl space-y-10">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-8 sm:left-1/2 top-10 bottom-10 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-blue-200"
+            className="pointer-events-none absolute bottom-10 left-8 top-10 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-brand-200 sm:left-1/2"
           />
 
           {ROADMAP_STEPS.map((step, idx) => {
@@ -154,71 +141,70 @@ export default function HowItWorks() {
             return (
               <motion.div
                 key={step.num}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`relative flex flex-col sm:flex-row items-start gap-6 sm:gap-10 ${
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className={`relative flex flex-col items-start gap-6 sm:flex-row sm:gap-10 ${
                   isRight ? "sm:flex-row-reverse" : ""
                 }`}
               >
-                {/* Big Step Number Badge in Center */}
-                <div className="absolute left-8 sm:left-1/2 -translate-x-1/2 z-10 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#305eff] to-[#1f47e0] text-white font-display font-black text-2xl sm:text-3xl shadow-lg shadow-[#305eff]/30 border-2 border-white">
+                <div className="absolute left-8 z-10 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-2xl border-2 border-background bg-gradient-to-br from-primary to-brand-700 font-display text-2xl font-black text-white shadow-soft sm:left-1/2 sm:h-16 sm:w-16 sm:text-3xl">
                   {step.num}
                 </div>
 
-                {/* Content Card (Takes half width on desktop) */}
-                <div className="w-full sm:w-[calc(50%-3rem)] pl-16 sm:pl-0">
-                  <motion.div
-                    whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-                    className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs hover:border-[#305eff]/40 hover:shadow-xl transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#305eff] bg-blue-50 px-3 py-0.5 rounded-full border border-blue-200 inline-flex items-center gap-1.5">
-                        <Icon className="h-3.5 w-3.5 text-[#305eff]" />
-                        {step.badge}
-                      </span>
-                      <span className="text-xs font-mono font-bold text-slate-500">
-                        {step.timeline}
-                      </span>
-                    </div>
+                <div className="w-full pl-16 sm:w-[calc(50%-3rem)] sm:pl-0">
+                  <Card className="rounded-2xl border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift">
+                    <CardContent className="p-6 sm:p-7">
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <Badge variant="subtle" className="text-[10px] uppercase tracking-wider">
+                          <Icon className="h-3 w-3 text-primary" />
+                          <span>{step.badge}</span>
+                        </Badge>
+                        <span className="font-mono text-xs font-semibold text-muted-foreground">
+                          {step.timeline}
+                        </span>
+                      </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-                      {step.title}
-                    </h3>
+                      <h3 className="text-lg font-bold leading-snug text-foreground sm:text-xl">
+                        {step.title}
+                      </h3>
 
-                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {step.description}
-                    </p>
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                        {step.description}
+                      </p>
 
-                    {/* Deliverables Checklist */}
-                    <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                        Key Deliverables:
-                      </span>
-                      {step.deliverables.map((item, dIdx) => (
-                        <div key={dIdx} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
+                      <Separator className="my-4" />
+
+                      <div className="space-y-2">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Key Deliverables
+                        </span>
+                        {step.deliverables.map((item) => (
+                          <div
+                            key={item}
+                            className="flex items-start gap-2 text-xs font-medium text-foreground/90"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
 
-                {/* Empty spacer for opposite side on desktop */}
-                <div className="hidden sm:block w-[calc(50%-3rem)]" />
+                <div className="hidden w-[calc(50%-3rem)] sm:block" />
               </motion.div>
             );
           })}
         </div>
 
-        {/* Roadmap Final CTA */}
-        <div className="mt-16 text-center">
-          <motion.button
+        <div className="mt-14 text-center">
+          <Button
             type="button"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            size="lg"
+            className="rounded-full px-8 h-12 shadow-soft"
             onClick={() =>
               openLeadModal({
                 title: "Start Your AI Automation Roadmap",
@@ -226,11 +212,10 @@ export default function HowItWorks() {
                 defaultNote: "Ready to begin Phase 1: Strategic Architecture & Discovery Call.",
               })
             }
-            className="inline-flex items-center gap-2 rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-8 py-3.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-[#305eff]/25 transition-all hover:shadow-lg active:scale-95 cursor-pointer"
           >
             <span>Begin Phase 01: Book Discovery Call</span>
             <ArrowRight className="h-4 w-4" />
-          </motion.button>
+          </Button>
         </div>
       </div>
     </section>

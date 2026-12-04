@@ -163,8 +163,8 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
               className="relative w-full max-w-lg rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-2xl overflow-hidden my-auto"
             >
               {/* Subtle ambient light glow */}
-              <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#305eff]/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#305eff]/5 blur-3xl" />
+              <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#4f46e5]/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-[#4f46e5]/5 blur-3xl" />
 
               {/* Close Button */}
               <button
@@ -201,7 +201,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                     </div>
                     <div className="flex justify-between font-medium text-slate-600">
                       <span>Direct Contact:</span>
-                      <span className="font-bold text-[#305eff]">
+                      <span className="font-bold text-[#4f46e5]">
                         {selectedCountry.dialCode} {formData.phone}
                       </span>
                     </div>
@@ -214,7 +214,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={closeLeadModal}
-                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#305eff] hover:bg-[#1f47e0] px-8 py-2.5 text-xs font-bold text-white shadow-md shadow-[#305eff]/25 transition-all cursor-pointer"
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-8 py-2.5 text-xs font-bold text-white shadow-md shadow-[#4f46e5]/25 transition-all cursor-pointer"
                   >
                     Done
                   </button>
@@ -225,7 +225,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                   {/* Header */}
                   <div className="mb-6 pr-6">
                     <div className="flex items-center gap-2.5 mb-2">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#305eff] border border-blue-100">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#4f46e5] border border-blue-100">
                         <Sparkles className="h-4 w-4" />
                       </div>
                       <h3 className="text-lg sm:text-xl font-extrabold text-slate-950 font-display">
@@ -252,7 +252,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                           placeholder="Enter your name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
                         />
                       </div>
                     </div>
@@ -270,7 +270,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                           placeholder="Enter your email address"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
                         />
                       </div>
                     </div>
@@ -287,7 +287,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                             const found = GLOBAL_COUNTRIES.find((c) => c.code === e.target.value);
                             if (found) setSelectedCountry(found);
                           }}
-                          className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:border-[#305eff] focus:outline-none shrink-0 cursor-pointer"
+                          className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:border-[#4f46e5] focus:outline-none shrink-0 cursor-pointer"
                         >
                           {GLOBAL_COUNTRIES.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -304,7 +304,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                             placeholder="Enter your phone number"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
                           />
                         </div>
                       </div>
@@ -322,7 +322,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                           placeholder="Enter your company name"
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all"
                         />
                       </div>
                     </div>
@@ -339,7 +339,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                           placeholder="Enter your requirements or questions"
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#305eff] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#305eff]/20 transition-all resize-none"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#4f46e5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 transition-all resize-none"
                         />
                       </div>
                     </div>
@@ -349,7 +349,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#305eff] hover:bg-[#1f47e0] py-3.5 px-6 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#305eff]/25 hover:shadow-[#305eff]/40 active:scale-98 transition-all disabled:opacity-60 cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#4f46e5] hover:bg-[#4338ca] py-3.5 px-6 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#4f46e5]/25 hover:shadow-[#4f46e5]/40 active:scale-98 transition-all disabled:opacity-60 cursor-pointer"
                       >
                         {loading ? (
                           <span>Submitting your request...</span>
