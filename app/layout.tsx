@@ -64,6 +64,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://thecodebrains.com",
+    types: {
+      "text/plain": [
+        { url: "https://thecodebrains.com/llms.txt", title: "The Code Brains LLMs.txt" },
+      ],
+    },
   },
   openGraph: {
     type: "website",
@@ -109,6 +114,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "google057814141de1481f",
+    other: {
+      "msvalidate.01": "9F919AC14AC1196A1AD3AB02605349DF",
+    },
   },
 };
 

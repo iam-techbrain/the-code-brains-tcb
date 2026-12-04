@@ -2,24 +2,33 @@ import process from "node:process";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thecodebrains.com";
+  const rawBaseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://thecodebrains.com";
   const baseUrl = rawBaseUrl.replace(/\/+$/, "");
 
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/"],
       },
       {
         userAgent: [
           "GPTBot",
+          "OAI-SearchBot",
           "ChatGPT-User",
           "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
           "PerplexityBot",
+          "Perplexity-User",
           "Google-Extended",
+          "GoogleOther",
           "Applebot-Extended",
+          "Meta-ExternalAgent",
+          "Amazonbot",
+          "DuckAssistBot",
           "cohere-ai",
         ],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
@@ -27,5 +36,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }
