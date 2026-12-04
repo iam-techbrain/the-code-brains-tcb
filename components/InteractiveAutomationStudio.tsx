@@ -140,7 +140,10 @@ export default function InteractiveAutomationStudio() {
   }, [activeScenarioId]);
 
   return (
-    <section className="relative overflow-hidden border-y border-border bg-muted/35 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <section
+      id="automations"
+      className="relative scroll-mt-20 overflow-hidden border-y border-slate-200/80 bg-slate-50/60 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Header: Strict h2 + muted p */}
         <div className="mx-auto mb-10 max-w-3xl text-center">

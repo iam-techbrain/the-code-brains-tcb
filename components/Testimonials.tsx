@@ -47,7 +47,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F4F6FB] px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-slate-50/70 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">

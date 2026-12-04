@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   Globe2,
   Mail,
-  Sparkles,
 } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
 import { Card, Badge, Button, Separator } from "@/components/ui";
@@ -22,7 +21,7 @@ type FooterLink = {
   name: string;
   href: string;
   badge?: string;
-  badgeVariant?: "dark" | "darkSuccess";
+  badgeVariant?: "subtle" | "success";
 };
 
 const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
@@ -32,7 +31,7 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { name: "Voice AI", href: "/#solutions-catalog" },
       { name: "Sales Agents", href: "/#solutions-catalog" },
       { name: "Support Bots", href: "/#solutions-catalog" },
-      { name: "RAG Vaults", href: "/#features" },
+      { name: "RAG Vaults", href: "/#services" },
       { name: "Custom Agents", href: "/#solutions-catalog" },
     ],
   },
@@ -43,25 +42,25 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { name: "n8n & Make", href: "/#automations" },
       { name: "Zapier Flows", href: "/#solutions-catalog" },
       { name: "Sheets Sync", href: "/#solutions-catalog" },
-      { name: "Invoice OCR", href: "/#features" },
+      { name: "Invoice OCR", href: "/#case-studies" },
     ],
   },
   {
     heading: "Resources",
     links: [
-      { name: "Projects", href: "/projects", badge: "LIVE", badgeVariant: "dark" },
-      { name: "Blog", href: "/blog", badge: "NEW", badgeVariant: "dark" },
-      { name: "Live Studio", href: "/#automations" },
-      { name: "Roadmap", href: "/#how-it-works" },
+      { name: "Projects", href: "/projects", badge: "LIVE", badgeVariant: "subtle" },
+      { name: "Blog", href: "/blog", badge: "NEW", badgeVariant: "subtle" },
+      { name: "Live Demo", href: "/#automations" },
+      { name: "Process", href: "/#how-it-works" },
       { name: "Reviews", href: "/#testimonials" },
     ],
   },
   {
     heading: "Company",
     links: [
-      { name: "About TCB", href: "/#features" },
+      { name: "About TCB", href: "/#services" },
       { name: "Contact", href: "/contact" },
-      { name: "Careers", href: "/contact", badge: "HIRING", badgeVariant: "darkSuccess" },
+      { name: "Careers", href: "/contact", badge: "HIRING", badgeVariant: "success" },
       { name: "Partners", href: "mailto:contact@thecodebrains.com" },
       { name: "Sitemap", href: "/sitemap" },
     ],
@@ -118,46 +117,36 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-slate-800 bg-slate-900 pt-16 pb-16 text-slate-300 sm:pt-20 lg:pb-12">
-      {/* Subtle Top Indigo Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-80 w-full max-w-5xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.18),transparent_70%)]"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* TIER 1: Newsletter & Direct Audit Strip */}
-        <Card className="mb-14 overflow-hidden rounded-3xl border-white/10 bg-white/[0.03] p-6 backdrop-blur-md shadow-none sm:p-8 lg:p-10">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+    <footer className="relative overflow-hidden border-t border-slate-200 bg-[#F8FAFC] pt-16 pb-14 text-slate-600 sm:pt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* TIER 1: Clean Light Newsletter & Quick Audit Card */}
+        <Card className="mb-14 rounded-2xl border-slate-200 bg-white p-6 shadow-card sm:p-8">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <Badge variant="dark" className="mb-3">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
-                <span>AI Playbooks &amp; Blueprints</span>
-              </Badge>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Real AI architectures, delivered{" "}
-                <span className="text-indigo-400">
-                  straight to your inbox.
-                </span>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                AI Playbooks &amp; Updates
+              </p>
+              <h2 className="mt-1.5 font-display text-xl font-bold text-slate-900 sm:text-2xl">
+                Get real AI agent architectures in your inbox.
               </h2>
-              <p className="mt-2 max-w-xl text-xs leading-relaxed text-slate-400 sm:text-sm">
-                7+ client projects. 11+ live automations. Subscribe for crisp teardowns of Voice AI, n8n, and private RAG systems.
+              <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500 sm:text-sm">
+                7+ client projects &bull; 11+ live automations. Practical teardowns of Voice AI, n8n/Make, and private RAG workflows.
               </p>
             </div>
 
             <div className="lg:col-span-5">
               {subscribed ? (
-                <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-300">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
-                  <span>Subscribed! Check your inbox for our next blueprint.</span>
+                <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-medium text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>Subscribed! Watch your inbox for our next blueprint.</span>
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  className="flex flex-col gap-2.5 sm:flex-row"
+                  className="flex flex-col gap-2 sm:flex-row"
                 >
                   <div className="relative flex-1">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
                       type="email"
                       required
@@ -165,69 +154,66 @@ export default function Footer() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your work email"
                       aria-label="Work email address"
-                      className="h-11 w-full rounded-full border border-white/15 bg-white/[0.06] pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                      className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <Button
                     type="submit"
-                    size="pill"
-                    className="h-11 shrink-0 px-6 shadow-glow"
+                    size="sm"
+                    className="h-10 shrink-0 rounded-lg px-5 shadow-none"
                   >
                     <span>Subscribe</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
                 </form>
               )}
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span>Zero spam. Unsubscribe anytime.</span>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span>No spam. Unsubscribe anytime.</span>
                 <button
                   type="button"
                   onClick={() =>
                     openLeadModal({
-                      title: "Schedule Free Enterprise AI Audit",
+                      title: "Book a Free AI Audit",
                       source: "Footer Newsletter Quick Audit CTA",
                       defaultNote: "Requesting free AI audit and architecture consultation.",
                     })
                   }
-                  className="font-semibold text-indigo-300 transition-colors hover:text-white cursor-pointer"
+                  className="font-semibold text-primary hover:underline cursor-pointer"
                 >
-                  Book a 1-on-1 AI audit &rarr;
+                  Or book a 1-on-1 audit &rarr;
                 </button>
               </div>
             </div>
           </div>
         </Card>
 
-        {/* TIER 2: Perfectly Aligned Single-Line 6-Column Footer Grid */}
+        {/* TIER 2: Single-Line Perfectly Aligned 6-Column Sitemap */}
         <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-6">
-          {/* Brand Column (2 cols) */}
           <div className="lg:col-span-2">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <div className="rounded-xl border border-white/15 bg-white p-2 shadow-sm transition-transform duration-200 group-hover:scale-105">
-                <img
-                  src="/tcb-logo.png"
-                  alt="TCB Logo"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <img
+                src="/tcb-logo.png"
+                alt="TCB Logo"
+                className="h-7 w-auto object-contain"
+              />
               <div className="flex flex-col">
-                <span className="font-display text-base font-extrabold tracking-tight text-white">
+                <span className="font-display text-sm font-bold text-slate-900">
                   THE CODE BRAINS
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-400">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
                   AI Agents &amp; Automation Studio
                 </span>
               </div>
             </Link>
 
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
+            <p className="mt-3.5 max-w-xs text-xs leading-relaxed text-slate-500">
               Custom Voice AI, WhatsApp CRM flows, n8n/Make pipelines, and private RAG vaults with 100% client code ownership.
             </p>
 
             <a
               href="mailto:contact@thecodebrains.com"
-              className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 transition-colors hover:text-white"
+              className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>contact@thecodebrains.com</span>
@@ -241,7 +227,7 @@ export default function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-primary hover:bg-primary hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-primary hover:text-primary"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -249,23 +235,22 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 4 Single-Line Aligned Columns (Exact 5 Links Each) */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.heading} className="lg:col-span-1">
-              <h3 className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+              <h3 className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900">
                 {col.heading}
               </h3>
-              <ul className="mt-4 flex flex-col gap-3">
+              <ul className="mt-4 flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.name}>
                     <a
                       href={link.href}
-                      className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-slate-400 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-950"
                     >
                       <span>{link.name}</span>
                       {link.badge && (
                         <Badge
-                          variant={link.badgeVariant ?? "dark"}
+                          variant={link.badgeVariant ?? "subtle"}
                           className="px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider"
                         >
                           {link.badge}
@@ -279,56 +264,62 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* TIER 3: Compact Single-Row Trust & Global Strip */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="dark" className="whitespace-nowrap px-2.5 py-1 text-[11px] text-slate-200">
-              <ShieldCheck className="h-3.5 w-3.5 text-indigo-400" />
-              <span>ABDM Compliant</span>
-            </Badge>
-            <Badge variant="dark" className="whitespace-nowrap px-2.5 py-1 text-[11px] text-slate-200">
-              <Cloud className="h-3.5 w-3.5 text-indigo-400" />
-              <span>AWS 99.95%</span>
-            </Badge>
-            <Badge variant="dark" className="whitespace-nowrap px-2.5 py-1 text-[11px] text-slate-200">
-              <Lock className="h-3.5 w-3.5 text-indigo-400" />
-              <span>SOC 2 Ready</span>
-            </Badge>
-            <Badge variant="darkSuccess" className="whitespace-nowrap px-2.5 py-1 text-[11px]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Govt. Registered</span>
-            </Badge>
+        {/* TIER 3: Clean Two-Row Compliance & Global Markets Card (Zero Wrap / Zero Clip) */}
+        <div className="divide-y divide-slate-200/80 rounded-xl border border-slate-200 bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Security &amp; Compliance
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="subtle" className="whitespace-nowrap px-2.5 py-1 text-[11px]">
+                <ShieldCheck className="h-3.5 w-3.5 text-slate-600" />
+                <span>ABDM Compliant</span>
+              </Badge>
+              <Badge variant="subtle" className="whitespace-nowrap px-2.5 py-1 text-[11px]">
+                <Cloud className="h-3.5 w-3.5 text-slate-600" />
+                <span>AWS 99.95% Uptime</span>
+              </Badge>
+              <Badge variant="subtle" className="whitespace-nowrap px-2.5 py-1 text-[11px]">
+                <Lock className="h-3.5 w-3.5 text-slate-600" />
+                <span>SOC 2 Ready</span>
+              </Badge>
+              <Badge variant="success" className="whitespace-nowrap px-2.5 py-1 text-[11px]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                <span>Govt. Registered Entity</span>
+              </Badge>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
-            <span className="mr-1 inline-flex shrink-0 items-center gap-1 font-semibold text-indigo-300">
-              <Globe2 className="h-3.5 w-3.5" />
-              <span>Global:</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-[11px]">
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-bold uppercase tracking-wider text-slate-500">
+              <Globe2 className="h-3.5 w-3.5 text-primary" />
+              <span>Serving Worldwide</span>
             </span>
-            {GLOBAL_MARKETS.map(({ flag, code }) => (
-              <span
-                key={code}
-                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-slate-300"
-              >
-                <span>{flag}</span>
-                <span>{code}</span>
-              </span>
-            ))}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {GLOBAL_MARKETS.map(({ flag, code }) => (
+                <span
+                  key={code}
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700"
+                >
+                  <span>{flag}</span>
+                  <span>{code}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* TIER 4: Tall Sculpted Editorial Monument Wordmark */}
+        {/* TIER 4: Clear, Crisp Tall Editorial Monument Wordmark */}
         <div
           aria-hidden="true"
-          className="relative pointer-events-none select-none overflow-hidden py-12 sm:py-16 lg:py-20 text-center"
+          className="pointer-events-none select-none overflow-hidden py-10 sm:py-14 text-center"
         >
-          <div className="pointer-events-none absolute inset-x-1/4 bottom-4 h-24 rounded-full bg-indigo-500/15 blur-3xl" />
-          <span className="inline-block origin-center scale-y-[1.48] sm:scale-y-[1.6] font-display text-[clamp(2.5rem,9.2vw,8.4rem)] font-black leading-[0.82] tracking-[-0.045em] whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-indigo-200/16 to-white/[0.02]">
+          <span className="inline-block origin-center scale-y-[1.42] sm:scale-y-[1.52] font-display text-[clamp(2.4rem,8.6vw,7.4rem)] font-black leading-[0.86] tracking-[-0.02em] whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-slate-900 via-slate-700 to-slate-400/50">
             THE CODE BRAINS
           </span>
         </div>
 
-        <Separator className="bg-white/10" />
+        <Separator />
 
         {/* TIER 5: Clean Single-Line Legal & Copyright Bar */}
         <div className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row">
@@ -336,9 +327,9 @@ export default function Footer() {
             <span className="whitespace-nowrap">
               &copy; {new Date().getFullYear()} The Code Brains (TCB)
             </span>
-            <span className="text-slate-700">&bull;</span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-slate-300">&bull;</span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span>All Systems Operational</span>
             </span>
           </div>
@@ -348,7 +339,7 @@ export default function Footer() {
               <a
                 key={item.name}
                 href={item.href}
-                className="whitespace-nowrap text-slate-500 transition-colors hover:text-white"
+                className="whitespace-nowrap text-slate-500 transition-colors hover:text-slate-900"
               >
                 {item.name}
               </a>

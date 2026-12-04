@@ -171,10 +171,8 @@ export default function AIAgentsListSection() {
               >
                 <Card
                   className={cn(
-                    "group flex h-full flex-col justify-between rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-lift",
-                    service.featured
-                      ? "border-brand-300/80 bg-gradient-to-b from-accent/60 via-card to-card"
-                      : "border-border bg-card hover:border-brand-300"
+                    "group flex h-full flex-col justify-between rounded-2xl border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift",
+                    service.featured && "border-blue-200/90"
                   )}
                 >
                   <div>

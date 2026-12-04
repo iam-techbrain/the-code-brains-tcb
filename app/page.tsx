@@ -1,101 +1,58 @@
-import WorldwideClientsBanner from "@/components/WorldwideClientsBanner";
-import WorldwidePresenceSection from "@/components/WorldwidePresenceSection";
 import EcosystemHeader from "@/components/EcosystemHeader";
 import Hero from "@/components/Hero";
-import SubHeroTrioCards from "@/components/SubHeroTrioCards";
-import TwoColumnSpotlight from "@/components/TwoColumnSpotlight";
-import InteractiveAutomationStudio from "@/components/InteractiveAutomationStudio";
-import ExecutiveCredibilityRow from "@/components/ExecutiveCredibilityRow";
-import StrategicPillarsRow from "@/components/StrategicPillarsRow";
-import ProvenAtScaleBanner from "@/components/ProvenAtScaleBanner";
 import AIAgentsListSection from "@/components/AIAgentsListSection";
+import InteractiveAutomationStudio from "@/components/InteractiveAutomationStudio";
 import RealProjectsRealResults from "@/components/RealProjectsRealResults";
 import TechStackShowcase from "@/components/TechStackShowcase";
-import TrustBadgesTicker from "@/components/TrustBadgesTicker";
-import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
-import MultiToneCardsBand from "@/components/MultiToneCardsBand";
 import ContactBand from "@/components/ContactBand";
 import Footer from "@/components/Footer";
-import DemoFloatWidget from "@/components/DemoFloatWidget";
 import JsonLd from "@/components/JsonLd";
 import { getHomePageJsonLd } from "@/lib/jsonLd";
 
 export const metadata = {
-  title: "TCB — Custom AI Agents & Intelligent Workflow Orchestration Studio",
+  title: "TCB — Custom AI Agents & Business Workflow Automation Studio",
   description:
-    "Deliver services at scale with intent-driven AI Orchestration. We design and deploy custom autonomous AI agents, voice telephony systems, 24/7 RAG knowledge vaults, and enterprise workflow automations tailored for your infrastructure.",
+    "We design and deploy custom AI agents, voice reception systems, WhatsApp & CRM automations, and private RAG knowledge vaults built directly on your cloud with 100% source code ownership.",
 };
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden w-full max-w-full bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
-      {/* Home Page Structured Data (WebPage + FAQPage + Services) */}
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
       <JsonLd data={getHomePageJsonLd()} />
 
-      {/* 0. Top Worldwide Ticker & Registration Banner */}
-      <WorldwideClientsBanner />
-
-      {/* 1. Corporate Utility Bar + Header with Solid Blue Pill CTA */}
+      {/* 1. Clean Sticky Navigation */}
       <EcosystemHeader />
-      
-      {/* 2. Hero: Breadcrumb + Enterprise Headline + Blue Pill CTA + Parametric 3D Wave Geometry + Live Telemetry HUD */}
+
+      {/* 2. Instant-Clarity Hero + Calm Live Automation Diagram */}
       <Hero />
 
-      {/* 3. Sub-Hero Trio Cards: 3 Value Prop Cards Directly Beneath Hero */}
-      <SubHeroTrioCards />
-
-      {/* 4. Dual Dark Spotlight Cards (MDSO & Voice AI Telephony with Live Frequency Visualizer) */}
-      <TwoColumnSpotlight />
-
-      {/* 5. World-Class Interactive Automation Studio: The Live Orchestration Matrix */}
-      <InteractiveAutomationStudio />
-
-      {/* 6. Executive Credibility Row (Case Study Narrative + Leadership / Architect Trio) */}
-      <ExecutiveCredibilityRow />
-
-      {/* 7. Strategic Pillars (3-Column Thin-Line Icon Features) */}
-      <StrategicPillarsRow />
-
-      {/* 8. Proven At Scale Deep Ocean Navy Banner (85% / 90% / 50%+ Metrics) */}
-      <ProvenAtScaleBanner />
-
-      {/* 9. Featured Production Solutions Catalog */}
+      {/* 3. Core AI Services Catalog */}
       <AIAgentsListSection />
 
-      {/* 10. Real Projects, Real Results Showcase (Interactive Schematics & Live Metrics) */}
+      {/* 4. Interactive Live Workflow Studio */}
+      <InteractiveAutomationStudio />
+
+      {/* 5. Case Studies & Real Results */}
       <RealProjectsRealResults />
 
-      {/* 11. Global Footprint & Serving Worldwide Clients Section */}
-      <WorldwidePresenceSection />
-      
-      {/* 11. Tech Stack & AI Engineering Infrastructure */}
+      {/* 6. Integrations & Tech Stack Matrix */}
       <TechStackShowcase />
 
-      {/* 12. Enterprise Trust Badges */}
-      <TrustBadgesTicker />
-
-      {/* 13. Core AI Architecture Capabilities */}
-      <Features />
-
-      {/* 14. AI Transformation Methodology (4-Step Lifecycle) */}
+      {/* 7. 5-Step Delivery Process */}
       <HowItWorks />
 
-      {/* 15. Executive Testimonials & Verified Client Impact */}
+      {/* 8. Authentic Client Outcomes & Reviews */}
       <Testimonials />
 
-      {/* 16. Clean Horizontal Accordion FAQ */}
+      {/* 9. Frequently Asked Questions */}
       <FAQ />
 
-      {/* 17. Multi-Tone 4-Card Progressive Blue Footer Band */}
-      <MultiToneCardsBand />
-
-      {/* 18. Contact Consultation Band & Global Corporate Footer */}
+      {/* 10. Direct Consultation CTA & Airy Light Footer */}
       <ContactBand />
       <Footer />
-      <DemoFloatWidget />
     </main>
   );
 }
