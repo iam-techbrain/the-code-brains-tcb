@@ -15,13 +15,12 @@ export default function EcosystemHeader() {
   const [activeSection, setActiveSection] = useState("");
 
   const navLinks = [
-    { label: "Services", href: "/#services", sectionId: "services" },
-    { label: "Live Demo", href: "/#automations", sectionId: "automations" },
-    { label: "Projects", href: "/projects", sectionId: "projects" },
-    { label: "Tech Stack", href: "/#integrations", sectionId: "integrations" },
-    { label: "Process", href: "/#how-it-works", sectionId: "how-it-works" },
-    { label: "Blog", href: "/blog", sectionId: "blog" },
-    { label: "FAQ", href: "/#faq", sectionId: "faq" },
+    { label: "Solutions", href: "/#services", sectionId: "services" },
+    { label: "Platform", href: "/#automations", sectionId: "automations" },
+    { label: "Work", href: "/projects", sectionId: "projects" },
+    { label: "Integrations", href: "/#integrations", sectionId: "integrations" },
+    { label: "Approach", href: "/#how-it-works", sectionId: "how-it-works" },
+    { label: "Insights", href: "/blog", sectionId: "blog" },
     { label: "Contact", href: "/contact", sectionId: "contact" },
   ];
 
@@ -114,7 +113,7 @@ export default function EcosystemHeader() {
               })
             }
           >
-            <span>Book Free Audit</span>
+            <span>Get Started</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Button>
         </div>
@@ -181,7 +180,7 @@ export default function EcosystemHeader() {
             });
           }}
         >
-          <span>Book Free Audit</span>
+          <span>Get Started</span>
           <ArrowRight className="h-4 w-4" />
         </Button>
       </Sheet>

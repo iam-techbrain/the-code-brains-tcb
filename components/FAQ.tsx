@@ -1,58 +1,56 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLeadModal } from "@/components/LeadModalContext";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Badge, Button, Card, CardContent } from "@/components/ui";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui";
 
 type FAQItem = {
   id: string;
   question: string;
   answer: string;
-  category: string;
 };
 
 const FAQS: FAQItem[] = [
   {
     id: "faq-1",
-    question: "How does TCB's AI Orchestration integrate with our legacy enterprise systems?",
+    question: "How do your AI agents connect with our existing tools and CRM?",
     answer:
-      "Our AI orchestration engine connects directly to your existing tech stack via secure enterprise RESTful APIs, bidirectional webhooks, event-driven message brokers (Kafka/RabbitMQ), and n8n pipelines. Whether you rely on Salesforce, SAP, Oracle, custom SQL data warehouses, or bespoke proprietary tools, we integrate with zero downtime and strict adherence to your network boundary policies.",
-    category: "Architecture & Integration",
+      "We connect directly through secure APIs, webhooks, and n8n/Make workflows. Whether you use HubSpot, Salesforce, Google Sheets, WhatsApp, or a custom database, everything integrates without disrupting your current setup.",
   },
   {
     id: "faq-2",
-    question: "How fast can an enterprise-grade AI agent or workflow be built and deployed?",
+    question: "How long does it take to build and launch an automation?",
     answer:
-      "Standard operational workflows (such as multi-channel lead qualification or automated billing dispute triage) are typically ready for staging within 3 to 5 business days. Complex multi-agent RAG vector architectures, autonomous voice telephony systems, and custom ERP synchronizations typically achieve full production deployment within 2 to 3 weeks.",
-    category: "Deployment Timelines",
+      "Most workflow automations (lead routing, WhatsApp replies, or invoice parsing) go live in 3 to 5 business days. Full custom AI agents, Voice AI callers, and private RAG systems typically launch within 2 weeks.",
   },
   {
     id: "faq-3",
-    question: "How is our proprietary corporate data protected during LLM reasoning?",
+    question: "Is our business data kept private and secure?",
     answer:
-      "Security and compliance are non-negotiable. We deploy isolated, tenant-dedicated vector datastores (Pinecone / Qdrant) with end-to-end AES-256 and TLS 1.3 encryption. We utilize enterprise zero-data-retention agreements with LLM providers—ensuring your customer records, internal code, and business intelligence are never stored or used to train third-party public foundation models.",
-    category: "Data Privacy & Governance",
+      "Yes. Your data stays inside your own isolated cloud and vector database with AES-256 encryption. We configure zero-data-retention API settings so your records are never used to train external AI models.",
   },
   {
     id: "faq-4",
-    question: "What latency and natural conversational capabilities do AI Voice agents provide?",
+    question: "How natural do the AI Voice calling agents sound?",
     answer:
-      "Our autonomous voice systems achieve ultra-low response latency under 350ms using optimized streaming neural speech-to-text (Deepgram/Twilio), high-throughput LLM reasoning, and natural emotional voice synthesis (ElevenLabs/Vapi). Systems intelligently handle ambient noise, mid-sentence human interruptions, dynamic CRM lookups, and deterministic escalation to human agents.",
-    category: "Voice Telephony & Real-Time AI",
+      "Our voice agents respond in under 350ms using streaming speech recognition and natural neural voices. They handle interruptions smoothly, book calendar slots live, and transfer calls to your team whenever needed.",
   },
   {
     id: "faq-5",
-    question: "What are the recurring cloud hosting and LLM token operational costs?",
+    question: "Are there any hidden monthly platform fees or token markups?",
     answer:
-      "We operate on a 100% transparent direct-infrastructure model. AWS/GCP cloud resources and direct LLM API usage tokens are billed directly to your corporate accounts. We never apply agency markups or hidden margin fees on your compute or tokens.",
-    category: "Cost & Infrastructure",
+      "No. Cloud hosting and AI API usage are billed directly to your own AWS, OpenAI, or Twilio accounts. You pay zero agency markup on compute or usage.",
   },
   {
     id: "faq-6",
-    question: "Do we retain full intellectual property and source code ownership?",
+    question: "Do we get 100% ownership of the source code?",
     answer:
-      "Yes, completely. Upon final delivery and sign-off, all custom agent source code, workflow definitions, Docker deployment manifests, and vector schema configurations are transferred directly to your organization's internal GitHub repositories. You maintain 100% IP ownership with zero vendor lock-in.",
-    category: "Intellectual Property & Handover",
+      "Completely. On delivery, we hand over the full Git repository, n8n/Make workflow files, prompts, and deployment docs directly to your team with zero vendor lock-in.",
   },
 ];
 
@@ -62,73 +60,58 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 overflow-hidden border-t border-border bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="relative scroll-mt-20 border-t border-slate-200/80 bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-          <Badge variant="subtle" className="mb-4 uppercase tracking-wider text-[11px]">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>Frequently Asked Questions</span>
-          </Badge>
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-3xl lg:text-[2.5rem]">
-            Frequently Asked{" "}
-            <span className="text-primary">
-              Questions
-            </span>
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Clear answers on integration, security, timelines, and full source code ownership.
-          </p>
-        </div>
-
-        {/* shadcn Accordion */}
-        <Accordion defaultValue="faq-1">
-          {FAQS.map((faq) => (
-            <AccordionItem key={faq.id} value={faq.id}>
-              <AccordionTrigger>
-                <span className="mb-1 block text-[11px] font-bold uppercase tracking-widest text-primary">
-                  {faq.category}
-                </span>
-                <h3 className="text-base font-semibold text-foreground sm:text-lg">
-                  {faq.question}
-                </h3>
-              </AccordionTrigger>
-              <AccordionContent>
-                <p className="max-w-3xl">{faq.answer}</p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-
-        {/* Consultation Callout Card */}
-        <Card className="mt-12 overflow-hidden rounded-3xl border-border bg-gradient-to-r from-accent/70 via-card to-muted/50 shadow-card">
-          <CardContent className="flex flex-col items-center justify-between gap-6 p-6 sm:flex-row sm:p-8">
-            <div>
-              <h3 className="text-lg font-bold text-foreground">
-                Have a proprietary architecture or custom security requirement?
-              </h3>
-              <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-                Our enterprise solution architects evaluate your existing infrastructure, data residency constraints, and API topologies under strict NDA.
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Editorial Intro */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-24">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                FAQ
               </p>
+              <h2 className="mt-2.5 font-display text-2xl font-bold tracking-[-0.01em] text-slate-900 sm:text-3xl leading-snug">
+                Frequently asked questions
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Quick, clear answers about timelines, data privacy, pricing, and code ownership.
+              </p>
+
+              <button
+                type="button"
+                onClick={() =>
+                  openLeadModal({
+                    title: "Ask a Solutions Architect",
+                    source: "FAQ Side Link",
+                    defaultNote: "I have a question about custom AI automation for my business.",
+                  })
+                }
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-brand-700 cursor-pointer"
+              >
+                <span>Still have a question? Talk to us</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
             </div>
-            <Button
-              type="button"
-              size="pill"
-              className="shrink-0 h-11 px-6 shadow-soft"
-              onClick={() =>
-                openLeadModal({
-                  title: "Schedule Technical Consultation",
-                  source: "FAQ Architecture Help Banner",
-                  defaultNote:
-                    "Inquiring about custom enterprise AI orchestration and compliance requirements.",
-                })
-              }
-            >
-              <span>Consult a Lead Architect</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </CardContent>
-        </Card>
+          </div>
+
+          {/* Right Clean Minimal Hairline Accordion */}
+          <div className="lg:col-span-8">
+            <Accordion defaultValue="faq-1">
+              {FAQS.map((faq) => (
+                <AccordionItem key={faq.id} value={faq.id}>
+                  <AccordionTrigger>
+                    <h3 className="font-sans text-[15px] font-medium tracking-normal text-slate-900 transition-colors group-hover:text-primary sm:text-base">
+                      {faq.question}
+                    </h3>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <p>{faq.answer}</p>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
       </div>
     </section>
   );

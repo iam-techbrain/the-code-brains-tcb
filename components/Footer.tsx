@@ -188,9 +188,9 @@ export default function Footer() {
           </div>
         </Card>
 
-        {/* TIER 2: Single-Line Perfectly Aligned 6-Column Sitemap */}
-        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="lg:col-span-2">
+        {/* TIER 2: Single-Line Perfectly Aligned Sitemap (2-Col on Mobile, 6-Col on Desktop) */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 lg:grid-cols-6 lg:gap-10">
+          <div className="col-span-2 lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/tcb-logo.png"
@@ -236,7 +236,7 @@ export default function Footer() {
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading} className="lg:col-span-1">
+            <div key={col.heading} className="col-span-1">
               <h3 className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.12em] text-slate-900">
                 {col.heading}
               </h3>
