@@ -113,7 +113,28 @@ export default function Footer() {
     const win = globalThis as typeof globalThis & {
       CLUTCHCO?: { Init?: () => void };
     };
-    win.CLUTCHCO?.Init?.();
+
+    const initClutch = () => {
+      win.CLUTCHCO?.Init?.();
+    };
+
+    if (win.CLUTCHCO?.Init) {
+      initClutch();
+      return;
+    }
+
+    const existing = document.getElementById("clutch-widget-js") as HTMLScriptElement | null;
+    if (existing) {
+      existing.addEventListener("load", initClutch);
+      return () => existing.removeEventListener("load", initClutch);
+    }
+
+    const script = document.createElement("script");
+    script.id = "clutch-widget-js";
+    script.src = "https://widget.clutch.co/static/js/widget.js";
+    script.async = true;
+    script.onload = initClutch;
+    document.body.appendChild(script);
   }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -240,6 +261,21 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+
+            {/* Clutch Verified Reviews Widget */}
+            <div className="mt-5 w-[210px] min-h-[45px]">
+              <div
+                className="clutch-widget"
+                data-url="https://widget.clutch.co"
+                data-widget-type="10"
+                data-height="45"
+                data-nofollow="true"
+                data-expandifr="true"
+                data-shape="round"
+                data-scale="100"
+                data-clutchcompany-id="2785948"
+              />
+            </div>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
@@ -307,17 +343,6 @@ export default function Footer() {
                   className="h-4 w-auto object-contain"
                 />
               </a>
-              <div
-                className="clutch-widget inline-flex items-center"
-                data-url="https://widget.clutch.co"
-                data-widget-type="10"
-                data-height="auto"
-                data-nofollow="true"
-                data-expandifr="true"
-                data-shape="round"
-                data-scale="100"
-                data-clutchcompany-id="2785948"
-              />
             </div>
           </div>
 
