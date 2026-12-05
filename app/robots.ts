@@ -30,6 +30,7 @@ export default function robots(): MetadataRoute.Robots {
           "Amazonbot",
           "DuckAssistBot",
           "cohere-ai",
+          "TechBehemoths-VerificationBot",
         ],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/"],

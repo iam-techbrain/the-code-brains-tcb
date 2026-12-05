@@ -287,6 +287,19 @@ export default function Footer() {
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Govt. Registered Entity</span>
               </Badge>
+              <a
+                href="https://techbehemoths.com/company/the-code-brains"
+                target="_blank"
+                rel="noopener"
+                data-techbehemoths-verification=""
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-1 transition-colors hover:border-slate-300"
+              >
+                <img
+                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                  alt="TechBehemoths Verification"
+                  className="h-4 w-auto object-contain"
+                />
+              </a>
             </div>
           </div>
 
