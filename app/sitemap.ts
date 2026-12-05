@@ -2,6 +2,8 @@ import process from "node:process";
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blogData";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thecodebrains.com";
   const baseUrl = rawBaseUrl.replace(/\/+$/, "");

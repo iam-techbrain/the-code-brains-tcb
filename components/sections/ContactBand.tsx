@@ -70,7 +70,7 @@ export default function ContactBand() {
 
           <div className="relative hidden h-full min-h-[340px] border-l border-border bg-muted lg:block">
             <img
-              src="/tcb-hero-ai-studio.png"
+              src="/images/hero/tcb-hero-ai-studio.png"
               alt="TCB AI studio visual"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />

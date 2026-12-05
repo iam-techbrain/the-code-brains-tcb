@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu } from "lucide-react";
 import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { Button, Separator, Sheet } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -14,13 +14,24 @@ export default function EcosystemHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
-  const navLinks = [
+  const navLinks: {
+    label: string;
+    href: string;
+    sectionId: string;
+    external?: boolean;
+  }[] = [
     { label: "Solutions", href: "/#services", sectionId: "services" },
     { label: "Platform", href: "/#automations", sectionId: "automations" },
     { label: "Work", href: "/projects", sectionId: "projects" },
     { label: "Integrations", href: "/#integrations", sectionId: "integrations" },
     { label: "Approach", href: "/#how-it-works", sectionId: "how-it-works" },
     { label: "Insights", href: "/blog", sectionId: "blog" },
+    {
+      label: "DevStack",
+      href: "https://devstack.thecodebrains.com",
+      sectionId: "devstack",
+      external: true,
+    },
     { label: "Contact", href: "/contact", sectionId: "contact" },
   ];
 
@@ -67,7 +78,7 @@ export default function EcosystemHeader() {
         {/* Clean Brand Wordmark */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <img
-            src="/tcb-logo.png"
+            src="/images/brand/tcb-logo.png"
             alt="TCB Logo"
             style={{ height: "28px", width: "auto" }}
             className="h-7 w-auto object-contain"
@@ -80,7 +91,21 @@ export default function EcosystemHeader() {
         {/* Clean Center Navigation */}
         <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const active = isNavActive(link);
+            const active = !link.external && isNavActive(link);
+            if (link.external) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-medium text-primary transition-colors hover:bg-blue-50"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              );
+            }
             return (
               <Link
                 key={link.label}
@@ -150,7 +175,22 @@ export default function EcosystemHeader() {
       <Sheet open={isOpen} onOpenChange={setIsOpen} title="The Code Brains">
         <nav className="flex flex-col gap-1">
           {navLinks.map((link) => {
-            const active = isNavActive(link);
+            const active = !link.external && isNavActive(link);
+            if (link.external) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-blue-50"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              );
+            }
             return (
               <Link
                 key={link.label}

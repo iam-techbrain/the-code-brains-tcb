@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import VoiceAssistant from "@/components/shared/VoiceAssistant";
 import { LeadModalProvider } from "@/components/providers/LeadModalContext";
 import { GlobalCountryProvider } from "@/components/providers/GlobalCountryContext";
 import JsonLd from "@/components/shared/JsonLd";
@@ -80,9 +79,9 @@ export const metadata: Metadata = {
       "We design and deploy custom autonomous AI agents and intelligent workflow automations built around how your business actually works. Automate today, scale tomorrow.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/images/brand/og-image.png",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "TCB AI Studio — Your Business. Your Challenges. Our AI Agents.",
         type: "image/png",
       },
@@ -94,7 +93,7 @@ export const metadata: Metadata = {
     description:
       "Your Business. Your Challenges. Our AI Agents. Automate today, scale tomorrow with custom autonomous AI agents & workflow pipelines.",
     creator: "@thecodebrains",
-    images: ["/og-image.png"],
+    images: ["/images/brand/og-image.png"],
   },
   robots: {
     index: true,
@@ -108,9 +107,12 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/tcb-logo.png",
-    shortcut: "/tcb-logo.png",
-    apple: "/tcb-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   verification: {
     google: "google057814141de1481f",
@@ -190,7 +192,6 @@ export default function RootLayout({
         <GlobalCountryProvider>
           <LeadModalProvider>
             {children}
-            <VoiceAssistant />
           </LeadModalProvider>
         </GlobalCountryProvider>
       </body>

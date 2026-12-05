@@ -45,7 +45,8 @@
 - **How is company data kept secure?** Isolated tenant vector databases, AES-256 and TLS 1.3 encryption, and zero-data-retention API agreements so client data never trains public AI models.
 - **How to contact The Code Brains?** Visit https://thecodebrains.com/contact or email contact@thecodebrains.com for a free consultation (24-hour response).
 
-## 5. Official Profiles
+## 5. Official Profiles & Ecosystem Platforms
+- DevStack (Developer Enhancement Platform): https://devstack.thecodebrains.com
 - LinkedIn: https://www.linkedin.com/company/145366833/
 - YouTube: https://www.youtube.com/@TheCodeBrainsHub
 - Facebook: https://www.facebook.com/profile.php?id=61590711261508

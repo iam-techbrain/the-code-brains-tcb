@@ -19,8 +19,8 @@ export function getOrganizationJsonLd() {
     name: "The Code Brains",
     alternateName: ["TCB", "The Code Brains AI Studio", "TCB AI Studio"],
     url: SITE_URL,
-    logo: `${SITE_URL}/tcb-logo.png`,
-    image: `${SITE_URL}/og-image.png`,
+    logo: `${SITE_URL}/images/brand/tcb-logo.png`,
+    image: `${SITE_URL}/images/brand/og-image.png`,
     description:
       "TCB (The Code Brains) designs and deploys custom autonomous AI agents, 24/7 RAG chatbots, low-latency AI voice callers, and enterprise workflow automations with 100% source code ownership and zero vendor lock-in.",
     email: "contact@thecodebrains.com",
@@ -56,6 +56,18 @@ export function getOrganizationJsonLd() {
       "https://www.facebook.com/profile.php?id=61590711261508",
       "https://www.youtube.com/@TheCodeBrainsHub",
       "https://techbehemoths.com/company/the-code-brains",
+      "https://devstack.thecodebrains.com",
+    ],
+    owns: [
+      {
+        "@type": "WebApplication",
+        name: "DevStack by The Code Brains",
+        url: "https://devstack.thecodebrains.com",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        description:
+          "A developer enhancement platform by The Code Brains helping software developers sharpen engineering skills, modern tech stacks, and real-world coding workflows.",
+      },
     ],
     contactPoint: [
       {
@@ -358,7 +370,7 @@ export function getBlogPostJsonLd(post: BlogPost) {
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
-        image: `${SITE_URL}/og-image.png`,
+        image: `${SITE_URL}/images/brand/og-image.png`,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `${SITE_URL}/blog/${post.slug}`,

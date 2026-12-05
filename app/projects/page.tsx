@@ -19,6 +19,7 @@ import {
   Clock,
   Quote,
   LayoutGrid,
+  ExternalLink,
 } from "lucide-react";
 import WorldwideClientsBanner from "@/components/shared/WorldwideClientsBanner";
 import EcosystemHeader from "@/components/layout/EcosystemHeader";
@@ -575,23 +576,38 @@ export default function ProjectsShowcasePage() {
               {/* Modal Bottom CTA Actions */}
               <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs font-semibold text-slate-500">
-                  Ready to deploy a similar architecture for your organization?
+                  {selectedProject.liveUrl
+                    ? "Explore the live platform directly or request a similar custom build."
+                    : "Ready to deploy a similar architecture for your organization?"}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const projectTitle = selectedProject.title;
-                    setSelectedProject(null);
-                    openLeadModal({
-                      title: `Architecture Review: ${projectTitle}`,
-                      source: "Projects Details Modal CTA",
-                      defaultNote: `Requesting custom architecture review and proposal based on: ${projectTitle}`,
-                    });
-                  }}
-                  className="w-full sm:w-auto rounded-full bg-[#4f46e5] hover:bg-[#4338ca] px-7 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer text-center"
-                >
-                  Request Similar Project Architecture
-                </button>
+                <div className="flex w-full sm:w-auto flex-col sm:flex-row items-center gap-3">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3 text-xs sm:text-sm font-bold text-slate-900 transition-all text-center"
+                    >
+                      <span>Visit Live Platform</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-primary" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const projectTitle = selectedProject.title;
+                      setSelectedProject(null);
+                      openLeadModal({
+                        title: `Architecture Review: ${projectTitle}`,
+                        source: "Projects Details Modal CTA",
+                        defaultNote: `Requesting custom architecture review and proposal based on: ${projectTitle}`,
+                      });
+                    }}
+                    className="w-full sm:w-auto rounded-full bg-primary hover:bg-brand-700 px-7 py-3 text-xs sm:text-sm font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer text-center"
+                  >
+                    Request Similar Architecture
+                  </button>
+                </div>
               </div>
             </motion.div>
           </div>

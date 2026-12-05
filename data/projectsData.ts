@@ -7,6 +7,7 @@ export interface ProjectItem {
   clientIndustry: string;
   shortSnippet: string;
   isAdvanceWebApp: boolean;
+  liveUrl?: string;
   tags: string[];
   metrics: { value: string; label: string }[];
   problem: string;
@@ -39,6 +40,53 @@ export const PROJECT_CATEGORIES = [
 ];
 
 export const PROJECTS_LIST: ProjectItem[] = [
+  {
+    id: "devstack-by-the-code-brains",
+    title: "DevStack — Developer Growth & Engineering Enhancement Platform",
+    category: "saas",
+    categoryLabel: "TCB Public Platform",
+    badge: "Live Platform • Free for Devs",
+    clientIndustry: "Developer Tools & Engineering Community",
+    shortSnippet:
+      "Built by The Code Brains to help software developers level up their engineering skills, master modern stacks, and accelerate real-world coding growth.",
+    isAdvanceWebApp: true,
+    liveUrl: "https://devstack.thecodebrains.com",
+    tags: ["Next.js", "TypeScript", "Developer Tools", "Learning Platform", "Tailwind CSS"],
+    metrics: [
+      { value: "Live", label: "Public Platform" },
+      { value: "100%", label: "Built for Devs" },
+      { value: "Free", label: "Community Access" },
+    ],
+    problem:
+      "Developers often struggle to bridge the gap between basic tutorials and production-grade software engineering, modern tooling, and structured skill enhancement.",
+    solution:
+      "Built DevStack (devstack.thecodebrains.com) as a focused developer enhancement platform offering structured resources, practical engineering workflows, and modern stack guidance.",
+    webAppFeatures: [
+      "Curated developer skill-enhancement tracks and practical engineering guides",
+      "Fast, distraction-free web experience built for daily developer usage",
+      "Modern full-stack tooling, architecture patterns, and productivity resources",
+      "Direct ecosystem platform maintained by The Code Brains engineering team",
+    ],
+    architecture: {
+      frontend: "Next.js App Router, React, TypeScript, Tailwind CSS",
+      backend: "Serverless Edge & Node.js APIs",
+      database: "Cloud-hosted structured content & developer catalog",
+      aiOrchestration: "Developer-focused technical indexing & smart search",
+      cloudDeploy: "Global Edge CDN on devstack.thecodebrains.com",
+    },
+    deliverables: [
+      "Live public web platform at https://devstack.thecodebrains.com",
+      "Responsive desktop and mobile developer interface",
+      "SEO & AI-discoverable technical resource architecture",
+    ],
+    timeline: "Live & Continuously Evolving",
+    clientFeedback: {
+      quote:
+        "DevStack was created as our open contribution to help developers sharpen real-world engineering skills and ship better software faster.",
+      author: "The Code Brains Team",
+      role: "Founders & Principal Engineers",
+    },
+  },
   {
     id: "enterprise-b2b-saas-webapp",
     title: "Enterprise Multi-Tenant B2B SaaS Web Application",

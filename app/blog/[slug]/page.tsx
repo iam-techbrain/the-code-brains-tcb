@@ -7,6 +7,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
     slug: post.slug,
@@ -50,9 +52,9 @@ export async function generateMetadata({
       tags: post.tags,
       images: [
         {
-          url: "/og-image.png",
+          url: "/images/brand/og-image.png",
           width: 1200,
-          height: 675,
+          height: 630,
           alt: post.title,
         },
       ],
@@ -61,7 +63,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: ["/og-image.png"],
+      images: ["/images/brand/og-image.png"],
     },
   };
 }

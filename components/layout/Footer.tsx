@@ -22,6 +22,7 @@ type FooterLink = {
   href: string;
   badge?: string;
   badgeVariant?: "subtle" | "success";
+  external?: boolean;
 };
 
 const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
@@ -48,11 +49,17 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Resources",
     links: [
+      {
+        name: "DevStack",
+        href: "https://devstack.thecodebrains.com",
+        badge: "FREE",
+        badgeVariant: "success",
+        external: true,
+      },
       { name: "Projects", href: "/projects", badge: "LIVE", badgeVariant: "subtle" },
       { name: "Blog", href: "/blog", badge: "NEW", badgeVariant: "subtle" },
       { name: "Live Demo", href: "/#automations" },
       { name: "Process", href: "/#how-it-works" },
-      { name: "Reviews", href: "/#testimonials" },
     ],
   },
   {
@@ -193,7 +200,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/tcb-logo.png"
+                src="/images/brand/tcb-logo.png"
                 alt="TCB Logo"
                 className="h-7 w-auto object-contain"
               />
@@ -245,6 +252,8 @@ export default function Footer() {
                   <li key={link.name}>
                     <a
                       href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
                       className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-950"
                     >
                       <span>{link.name}</span>

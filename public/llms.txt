@@ -17,8 +17,9 @@
 - **Private RAG Knowledge Vaults**: Hallucination-free vector search over private docs using Qdrant/Pinecone with AES-256 encryption.
 - **n8n, Make & Zapier Workflow Orchestration**: Multi-app event-driven automation and PDF/invoice OCR extraction.
 
-## Primary Pages
+## Primary Pages & Ecosystem
 - [Home](https://thecodebrains.com): Overview, live automation engine demo, and core services.
+- [DevStack by TCB](https://devstack.thecodebrains.com): Free developer enhancement platform by The Code Brains helping developers level up modern engineering skills and workflows.
 - [Projects & Case Studies](https://thecodebrains.com/projects): Delivered AI agents, web applications, and architectures.
 - [Engineering Blog](https://thecodebrains.com/blog): Technical benchmarks and production AI architecture guides.
 - [Contact & Free AI Audit](https://thecodebrains.com/contact): Book a free architecture review (24-hour response).
