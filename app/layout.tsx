@@ -187,6 +187,13 @@ export default function RootLayout({
             })(window, document, "clarity", "script", "z4qc6i9s5b");
           `}
         </Script>
+
+        {/* Clutch Verified Reviews Widget Script */}
+        <Script
+          id="clutch-widget-script"
+          src="https://widget.clutch.co/static/js/widget.js"
+          strategy="afterInteractive"
+        />
         <GlobalCountryProvider>
           <LeadModalProvider>
             {children}

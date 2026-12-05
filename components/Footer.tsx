@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -108,6 +108,13 @@ export default function Footer() {
   const { openLeadModal } = useLeadModal();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    const win = globalThis as typeof globalThis & {
+      CLUTCHCO?: { Init?: () => void };
+    };
+    win.CLUTCHCO?.Init?.();
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -300,6 +307,17 @@ export default function Footer() {
                   className="h-4 w-auto object-contain"
                 />
               </a>
+              <div
+                className="clutch-widget inline-flex items-center"
+                data-url="https://widget.clutch.co"
+                data-widget-type="10"
+                data-height="auto"
+                data-nofollow="true"
+                data-expandifr="true"
+                data-shape="round"
+                data-scale="100"
+                data-clutchcompany-id="2785948"
+              />
             </div>
           </div>
 
