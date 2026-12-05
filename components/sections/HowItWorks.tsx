@@ -11,7 +11,7 @@ import {
   ArrowRight,
   Zap,
 } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { Card, CardContent, Badge, Button, Separator } from "@/components/ui";
 
 type RoadmapStep = {

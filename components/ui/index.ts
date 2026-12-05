@@ -17,10 +17,8 @@ export {
 } from "./accordion";
 export { Tabs, TabsList, TabsTrigger } from "./tabs";
 export { Sheet } from "./sheet";
-export { SpotlightCard, type SpotlightCardProps } from "./spotlight-card";
 export { AmbientBeams } from "./ambient-beams";
 export {
   InfiniteMovingCards,
   type InfiniteMovingCardItem,
 } from "./infinite-moving-cards";
-export { KeycapBadge, GlassPanel } from "./glass-stage";

@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   Zap,
 } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { Card, CardContent, CardFooter, CardHeader, Badge, Button, Separator } from "@/components/ui";
 import { cn } from "@/lib/utils";
 

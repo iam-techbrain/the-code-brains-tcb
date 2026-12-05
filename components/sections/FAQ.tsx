@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import {
   Accordion,
   AccordionContent,

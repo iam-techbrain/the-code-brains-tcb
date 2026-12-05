@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 
 export default function DemoFloatWidget() {
   const { openLeadModal } = useLeadModal();

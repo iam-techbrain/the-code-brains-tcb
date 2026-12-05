@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -14,7 +14,7 @@ import {
   Globe2,
   Mail,
 } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { Card, Badge, Button, Separator } from "@/components/ui";
 
 type FooterLink = {
@@ -108,34 +108,6 @@ export default function Footer() {
   const { openLeadModal } = useLeadModal();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-
-  useEffect(() => {
-    const win = globalThis as typeof globalThis & {
-      CLUTCHCO?: { Init?: () => void };
-    };
-
-    const initClutch = () => {
-      win.CLUTCHCO?.Init?.();
-    };
-
-    if (win.CLUTCHCO?.Init) {
-      initClutch();
-      return;
-    }
-
-    const existing = document.getElementById("clutch-widget-js") as HTMLScriptElement | null;
-    if (existing) {
-      existing.addEventListener("load", initClutch);
-      return () => existing.removeEventListener("load", initClutch);
-    }
-
-    const script = document.createElement("script");
-    script.id = "clutch-widget-js";
-    script.src = "https://widget.clutch.co/static/js/widget.js";
-    script.async = true;
-    script.onload = initClutch;
-    document.body.appendChild(script);
-  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -260,21 +232,6 @@ export default function Footer() {
                   <Icon className="h-4 w-4" />
                 </a>
               ))}
-            </div>
-
-            {/* Clutch Verified Reviews Widget */}
-            <div className="mt-5 w-[210px] min-h-[45px]">
-              <div
-                className="clutch-widget"
-                data-url="https://widget.clutch.co"
-                data-widget-type="10"
-                data-height="45"
-                data-nofollow="true"
-                data-expandifr="true"
-                data-shape="round"
-                data-scale="100"
-                data-clutchcompany-id="2785948"
-              />
             </div>
           </div>
 

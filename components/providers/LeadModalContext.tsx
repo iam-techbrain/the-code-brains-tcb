@@ -14,7 +14,7 @@ import {
   MessageSquare,
   ArrowRight,
 } from "lucide-react";
-import { useGlobalCountry, GLOBAL_COUNTRIES } from "@/components/GlobalCountryContext";
+import { useGlobalCountry, GLOBAL_COUNTRIES } from "@/components/providers/GlobalCountryContext";
 
 export type LeadModalOptions = {
   title?: string;

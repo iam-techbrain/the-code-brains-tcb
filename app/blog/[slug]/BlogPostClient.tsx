@@ -20,10 +20,10 @@ import {
   Linkedin,
   Twitter,
 } from "lucide-react";
-import EcosystemHeader from "@/components/EcosystemHeader";
-import Footer from "@/components/Footer";
-import { useLeadModal } from "@/components/LeadModalContext";
-import JsonLd from "@/components/JsonLd";
+import EcosystemHeader from "@/components/layout/EcosystemHeader";
+import Footer from "@/components/layout/Footer";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
+import JsonLd from "@/components/shared/JsonLd";
 import { getBlogPostJsonLd } from "@/lib/jsonLd";
 import { BLOG_POSTS, type BlogPost } from "@/data/blogData";
 

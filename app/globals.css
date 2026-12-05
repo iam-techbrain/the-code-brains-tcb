@@ -42,20 +42,20 @@
   --card-foreground: 210 40% 98%;
   --popover: 222 40% 9%;
   --popover-foreground: 210 40% 98%;
-  --primary: 239 84% 65%;
+  --primary: 221 83% 60%;
   --primary-foreground: 0 0% 100%;
   --secondary: 217 33% 16%;
   --secondary-foreground: 210 40% 98%;
   --muted: 217 33% 15%;
   --muted-foreground: 215 20% 65%;
-  --accent: 239 45% 20%;
-  --accent-foreground: 226 100% 94%;
+  --accent: 221 45% 20%;
+  --accent-foreground: 214 100% 94%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
   --border: 217 26% 18%;
   --input: 217 26% 18%;
-  --ring: 239 84% 65%;
-  --chart-1: 239 84% 65%;
+  --ring: 221 83% 60%;
+  --chart-1: 221 83% 60%;
   --chart-2: 160 60% 45%;
   --chart-3: 262 80% 65%;
   --chart-4: 280 65% 60%;
@@ -119,124 +119,12 @@
   background: #94a3b8;
 }
 
-/* World-Class Laser Stream & Pipeline Animations */
-@keyframes laser-flow {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.animate-laser {
-  stroke-dasharray: 8, 12;
-  animation: laser-flow 2.2s linear infinite;
-}
-
-.animate-laser-fast {
-  stroke-dasharray: 12, 16;
-  animation: laser-flow 1.4s linear infinite;
-}
-
-/* Audio Waveform Equalizer Bounces */
-@keyframes wave-bar {
-  0%, 100% {
-    height: 4px;
-  }
-  50% {
-    height: 22px;
-  }
-}
-
-.wave-bar-1 { animation: wave-bar 1.1s ease-in-out infinite 0.1s; }
-.wave-bar-2 { animation: wave-bar 0.9s ease-in-out infinite 0.25s; }
-.wave-bar-3 { animation: wave-bar 1.3s ease-in-out infinite 0.4s; }
-.wave-bar-4 { animation: wave-bar 0.8s ease-in-out infinite 0.15s; }
-.wave-bar-5 { animation: wave-bar 1.2s ease-in-out infinite 0.3s; }
-.wave-bar-6 { animation: wave-bar 0.95s ease-in-out infinite 0.5s; }
-
-/* Glowing Radar Scan & Node Beacon */
-@keyframes radar-pulse {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(48, 94, 255, 0.7);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 14px rgba(48, 94, 255, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(48, 94, 255, 0);
-  }
-}
-
-.animate-beacon {
-  animation: radar-pulse 2s infinite cubic-bezier(0.45, 0, 0.55, 1);
-}
-
-/* Electric Shimmer & Gradient Flow */
-@keyframes electric-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.electric-gradient-text {
-  color: #2563eb;
-  display: inline-block;
-}
-
-/* Traveling Shimmer Sweep */
-@keyframes shimmer-sweep {
-  0% {
-    transform: translateX(-150%);
-  }
-  50%, 100% {
-    transform: translateX(150%);
-  }
-}
-
-.animate-shimmer-sweep {
-  animation: shimmer-sweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Smooth Infinite Spin */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spin-slow 18s linear infinite reverse;
-}
-
-.electric-glow-box {
-  box-shadow: 0 0 25px -3px rgba(48, 94, 255, 0.35), 0 0 10px -2px rgba(48, 94, 255, 0.2);
-}
-
-/* Tech Grid Canvas (Disabled - Pure Clean Background) */
-.tech-grid-bg {
-  background-image: none;
-}
-
-.tech-grid-dark {
-  background-image: none;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .demo-float {
@@ -253,48 +141,9 @@
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@keyframes pulse-subtle {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(48, 94, 255, 0.35);
-  }
-  50% {
-    transform: scale(1.03);
-    box-shadow: 0 0 0 12px rgba(48, 94, 255, 0);
-  }
-}
-.animate-pulse-subtle {
-  animation: pulse-subtle 2.5s infinite ease-in-out;
-}
-
 @keyframes scroll-logos {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-
-.logo-strip-container {
-  width: 100%;
-  overflow: hidden;
-  padding: 1.25rem 0;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-}
-.logo-strip {
-  display: flex;
-  width: max-content;
-  animation: scroll-logos 35s linear infinite;
-}
-.logo-strip:hover {
-  animation-play-state: paused;
 }
 
 @keyframes marquee-worldwide {
@@ -311,18 +160,3 @@
 .animate-marquee-worldwide:hover {
   animation-play-state: paused;
 }
-
-@keyframes border-beam-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-border-beam {
-  animation: border-beam-spin 7s linear infinite;
-}
-
-

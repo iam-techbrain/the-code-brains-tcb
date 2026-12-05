@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import VoiceAssistant from "@/components/VoiceAssistant";
-import { LeadModalProvider } from "@/components/LeadModalContext";
-import { GlobalCountryProvider } from "@/components/GlobalCountryContext";
-import JsonLd from "@/components/JsonLd";
+import VoiceAssistant from "@/components/shared/VoiceAssistant";
+import { LeadModalProvider } from "@/components/providers/LeadModalContext";
+import { GlobalCountryProvider } from "@/components/providers/GlobalCountryContext";
+import JsonLd from "@/components/shared/JsonLd";
 import { getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/jsonLd";
 
 const inter = Inter({

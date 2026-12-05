@@ -14,7 +14,7 @@ import {
   BarChart3,
   BellRing,
 } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { AmbientBeams, Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 

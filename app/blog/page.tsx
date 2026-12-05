@@ -15,9 +15,9 @@ import {
   Workflow,
   TrendingUp,
 } from "lucide-react";
-import EcosystemHeader from "@/components/EcosystemHeader";
-import Footer from "@/components/Footer";
-import JsonLd from "@/components/JsonLd";
+import EcosystemHeader from "@/components/layout/EcosystemHeader";
+import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/shared/JsonLd";
 import { getBlogPageJsonLd } from "@/lib/jsonLd";
 import { BLOG_POSTS, BLOG_CATEGORIES, type BlogPost } from "@/data/blogData";
 import { Badge, Button, Separator } from "@/components/ui";

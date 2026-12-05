@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ShieldCheck, ArrowRight, Zap } from "lucide-react";
-import { useLeadModal } from "@/components/LeadModalContext";
+import { useLeadModal } from "@/components/providers/LeadModalContext";
 import { Badge, Button, Card } from "@/components/ui";
 
 function BrandLogo({ id, className = "h-5 w-5" }: { id: string; className?: string }) {

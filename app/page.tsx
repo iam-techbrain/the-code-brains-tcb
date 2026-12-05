@@ -1,15 +1,15 @@
-import EcosystemHeader from "@/components/EcosystemHeader";
-import Hero from "@/components/Hero";
-import AIAgentsListSection from "@/components/AIAgentsListSection";
-import InteractiveAutomationStudio from "@/components/InteractiveAutomationStudio";
-import RealProjectsRealResults from "@/components/RealProjectsRealResults";
-import TechStackShowcase from "@/components/TechStackShowcase";
-import HowItWorks from "@/components/HowItWorks";
-import Testimonials from "@/components/Testimonials";
-import FAQ from "@/components/FAQ";
-import ContactBand from "@/components/ContactBand";
-import Footer from "@/components/Footer";
-import JsonLd from "@/components/JsonLd";
+import EcosystemHeader from "@/components/layout/EcosystemHeader";
+import Hero from "@/components/sections/Hero";
+import AIAgentsListSection from "@/components/sections/AIAgentsListSection";
+import InteractiveAutomationStudio from "@/components/sections/InteractiveAutomationStudio";
+import RealProjectsRealResults from "@/components/sections/RealProjectsRealResults";
+import TechStackShowcase from "@/components/sections/TechStackShowcase";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Testimonials from "@/components/sections/Testimonials";
+import FAQ from "@/components/sections/FAQ";
+import ContactBand from "@/components/sections/ContactBand";
+import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/shared/JsonLd";
 import { getHomePageJsonLd } from "@/lib/jsonLd";
 
 export const metadata = {

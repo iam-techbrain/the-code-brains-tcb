@@ -1,8 +1,8 @@
 import Link from "next/link";
-import WorldwideClientsBanner from "@/components/WorldwideClientsBanner";
-import EcosystemHeader from "@/components/EcosystemHeader";
-import Footer from "@/components/Footer";
-import DemoFloatWidget from "@/components/DemoFloatWidget";
+import WorldwideClientsBanner from "@/components/shared/WorldwideClientsBanner";
+import EcosystemHeader from "@/components/layout/EcosystemHeader";
+import Footer from "@/components/layout/Footer";
+import DemoFloatWidget from "@/components/shared/DemoFloatWidget";
 import { ShieldCheck, CheckCircle2, ArrowRight, Scale } from "lucide-react";
 
 export const metadata = {

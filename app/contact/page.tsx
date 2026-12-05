@@ -18,12 +18,12 @@ import {
   Check,
   ChevronRight,
 } from "lucide-react";
-import WorldwideClientsBanner from "@/components/WorldwideClientsBanner";
-import EcosystemHeader from "@/components/EcosystemHeader";
-import Footer from "@/components/Footer";
-import DemoFloatWidget from "@/components/DemoFloatWidget";
-import { useGlobalCountry, GLOBAL_COUNTRIES } from "@/components/GlobalCountryContext";
-import JsonLd from "@/components/JsonLd";
+import WorldwideClientsBanner from "@/components/shared/WorldwideClientsBanner";
+import EcosystemHeader from "@/components/layout/EcosystemHeader";
+import Footer from "@/components/layout/Footer";
+import DemoFloatWidget from "@/components/shared/DemoFloatWidget";
+import { useGlobalCountry, GLOBAL_COUNTRIES } from "@/components/providers/GlobalCountryContext";
+import JsonLd from "@/components/shared/JsonLd";
 import { getContactPageJsonLd } from "@/lib/jsonLd";
 
 const SERVICES_OPTIONS = [
